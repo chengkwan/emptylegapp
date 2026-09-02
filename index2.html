@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>emptylegapp. — The plane was going anyway.</title>
+  <meta name="description" content="A premium, deeply serious private jet empty leg membership experience." />
+  <link rel="stylesheet" href="emptylegapp.css">
+<style>
+    :root{
+      --ink:#0c0c0d; --paper:#f5f1e8; --acid:#ff5a2a; --purple:#25135e;
+      --pink:#c22b9a; --line:rgba(12,12,13,.16);
+    }
+    .hero{padding:0 0 40px}
+    .heroimg{
+      position:relative;overflow:hidden;border:1px solid var(--ink);border-radius:14px;
+      background:#111;min-height:min(76vh,810px)
+    }
+    .heroimg video{width:100%;height:100%;min-height:min(76vh,810px);object-fit:contain;display:block;background:#0c0c0d}
+    .stamp{
+      position:absolute;left:28px;top:28px;background:var(--paper);border:1px solid var(--ink);
+      padding:10px 12px;font:800 11px/1 Arial;letter-spacing:.14em;text-transform:uppercase;
+      transform:rotate(-2deg)
+    }
+    .stamp-rich{left:auto;right:28px;top:auto;bottom:28px;transform:rotate(2deg)}
+
+    .ticker{background:transparent;border-color:var(--ink)}.ticker span{font-size:16px;letter-spacing:.04em}
+    nav,.nav{border-color:var(--line)}
+    .eyebrow{margin-bottom:22px}
+    section{border-bottom:1px solid var(--ink)}
+    .intro{padding:70px 0 55px;border-bottom:0}
+    h1{font-size:clamp(60px,9vw,155px);line-height:.82;margin-bottom:30px;max-width:1200px}
+    h2{font-size:clamp(44px,6vw,92px);line-height:.9;margin-bottom:22px}
+    .lede{font-size:clamp(22px,2.3vw,38px);line-height:1.08;max-width:980px}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr}
+    .panel{padding:70px 4vw;min-height:560px}
+    .panel + .panel{border-left:1px solid var(--ink)}
+    .radar{background:var(--ink);color:white;position:relative;overflow:hidden}
+    .radar:before,.radar:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:50%;inset:50%;transform:translate(-50%,-50%)}
+    .radar:before{width:480px;height:480px}.radar:after{width:270px;height:270px}
+    .sweep{position:absolute;left:50%;top:50%;height:1px;width:45%;background:linear-gradient(90deg,var(--acid),transparent);transform-origin:left center;animation:sweep 5s linear infinite}
+    @keyframes sweep{to{transform:rotate(360deg)}}
+    .blip{position:absolute;width:11px;height:11px;background:var(--acid);border-radius:50%;box-shadow:0 0 25px var(--acid)}
+    .b1{left:62%;top:35%}.b2{left:38%;top:62%}.b3{left:72%;top:70%}
+    .radarcopy{position:relative;z-index:2;max-width:600px}
+    .metric{font:900 clamp(78px,11vw,180px)/.8 Arial;letter-spacing:-.08em}
+    .mono{font-family:"Courier New",monospace}
+
+    .steps{padding:90px 0}
+    .stepgrid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
+    .step{padding:28px;min-height:260px}
+    .step + .step{border-left:1px solid var(--ink)}
+    .num{font:900 13px/1 monospace;margin-bottom:55px}
+    .step h3{font-size:26px;line-height:.95;margin-bottom:12px}
+    .step p{font-size:14px;line-height:1.5}
+
+    .price{display:grid;grid-template-columns:1.15fr .85fr}
+    .price > div{padding:85px 4vw}
+    .price > div + div{border-left:1px solid var(--ink)}
+    .money{font:900 clamp(70px,10vw,160px)/.85 Arial;letter-spacing:-.07em}
+    .money small{font-size:20px;letter-spacing:0}
+    .course{background:var(--acid);color:#111}
+    .coursecard{border:1px solid #111;padding:28px;margin-top:28px;background:rgba(255,255,255,.12)}
+    .coursecard strong{font:900 26px/1 Arial;text-transform:uppercase}
+
+    .quote{padding:100px 0;background:var(--purple);color:white}
+    .quote q{display:block;font:italic 700 clamp(38px,5vw,84px)/.98 Georgia,serif;max-width:1250px}
+    .quote .source{margin-top:30px;font:800 11px/1 Arial;letter-spacing:.13em;text-transform:uppercase;opacity:.7}
+
+    .faq{padding:90px 0}
+    details{border-top:1px solid var(--ink);padding:22px 0}
+    details:last-child{border-bottom:1px solid var(--ink)}
+    summary{cursor:pointer;font:900 22px/1.1 Arial;list-style:none}
+    details p{max-width:800px;margin:16px 0 0;font-size:16px;line-height:1.5}
+
+    .footbig{font:900 clamp(58px,11vw,170px)/.75 Georgia,serif;letter-spacing:-.07em}
+    .footrow{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-top:60px;padding-top:24px;border-top:1px solid #444}
+
+    @media(max-width:820px){
+      .grid2,.price{grid-template-columns:1fr}
+      .panel + .panel,.price > div + div{border-left:0;border-top:1px solid var(--ink)}
+      .stepgrid{grid-template-columns:1fr 1fr}
+      .step:nth-child(3){border-left:0;border-top:1px solid var(--ink)}
+      .step:nth-child(4){border-top:1px solid var(--ink)}
+      .heroimg,.heroimg video{min-height:58vh}
+    }
+    @media(max-width:520px){
+      .stepgrid{grid-template-columns:1fr}
+      .step + .step{border-left:0;border-top:1px solid var(--ink)}
+      .hero{padding-top:8px}.stamp{left:15px;top:15px}.stamp-rich{right:15px;bottom:15px}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap navin">
+      <a class="sticker navmark" href="index.html" aria-current="page"><img src="emptygonia.png" alt="emptylegapp."></a>
+      <div class="links">
+        <a href="story.html">CONTENT GENERATOR</a>
+        <a href="jets.html">JET DECODER RING</a>
+        <a href="abcs.html">KNOW ABCs</a>
+        <a href="slackoff.html">MASTERCLASS</a>
+        <a href="api.html">API FOR JET HAVERS</a>
+        <a href="#">MERCH</a>
+        <button class="btn dark" type="button" data-stype>Join for <s>$4,999</s> FREE!</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="intro">
+      <div class="wrap">
+        <div class="eyebrow">We discovered something astonishing</div>
+        <h1>Sometimes jets fly with nobody in them.</h1>
+        <p class="lede">We call these <em>empty legs</em>. Then we built proprietary technology to detect the emptiness. Finally, aviation has entered the modern age.</p>
+      </div>
+    </section>
+
+    <div class="hero">
+      <div class="wrap">
+        <div class="heroimg">
+          <video src="detected2.mp4" autoplay loop muted playsinline aria-label="emptylegapp. — the plane was going anyway"></video>
+          <div class="stamp">EMPTY LEGS IS MONEY</div>
+          <a class="stamp stamp-rich" href="slackoff.html">LEARN TO BE RICH HERE</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <span>
+        EMPTY LEG? FAT WALLET! • JOIN OUR COURSE IF U WANT TO BE RICH! • TECHNOLOGY PROPIRETARY SECRETS • 
+        THE PLANE WAS GOING ANYWAY • JETS ON JETS ON JETS (empty) • 293,287 EMPTY LEGS FOUND •
+      </span>
+    </div>
+
+    <section id="technology" class="grid2">
+      <div class="panel radar">
+        <div class="sweep"></div><i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i>
+        <div class="radarcopy">
+          <div class="eyebrow">Patent-pending vibes</div>
+          <h2>EMPTY LEG DETECTOR™</h2>
+          <p class="lede" style="font-size:26px">Our system autonmous agentic ai's all up in the global private jet ecosystem one revolutionary question:</p>
+          <p class="mono">“R U EMPTY INSIDE?”</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Live proprietary intelligence</div>
+        <div class="metric">0</div>
+        <p class="lede" style="max-width:520px">passengers detected on an empty leg.</p>
+        <p>When 0 passengers are on a plane it means it's an empty leg. We know this and with $4999 you will also know this too. You will also learn many more things, at least like 39 things that THEY do NOT want you to know. #4 will shock you.</p>
+        <p class="tiny">Detection may involve schedules, operator relationships, marketplace data, industry chatter, emails, telephones, vibes, and occasionally somebody just telling us.</p>
+      </div>
+    </section>
+
+    <section id="how" class="steps">
+      <div class="wrap">
+        <div class="eyebrow">The breakthrough</div>
+        <h2>How empty leg science works.</h2>
+        <div class="stepgrid">
+          <article class="step"><div class="num">01</div><h3>A rich person books a jet.</h3><p>This causes an airplane to exist in a location.</p></article>
+          <article class="step"><div class="num">02</div><h3>The jet needs to go somewhere else.</h3><p>Airplanes are notoriously bad at teleportation.</p></article>
+          <article class="step"><div class="num">03</div><h3>Sometimes nobody is aboard.</h3><p>Scientists refer to this state as “empty.”</p></article>
+          <article class="step"><div class="num">04</div><h3>You receive an alert.</h3><p>Congratulations. You have encountered a leg.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <div class="wrap">
+        <div class="eyebrow">Ancient empty-leg wisdom, circa 2007</div>
+        <q>“It’s going anyway.”</q>
+        <div class="source">A sentiment from the golden age of television business interviews*</div>
+        <p class="tiny" style="margin-top:14px;max-width:760px">*We recommend verifying any famous-person quote before using it as a literal testimonial, endorsement, or pricing promise.</p>
+      </div>
+    </section>
+
+    <section id="join" class="price">
+      <div>
+        <div class="eyebrow">Membership</div>
+        <h2>Access the emptiness.</h2>
+        <div class="money">$4,999<small>/yr</small></div>
+        <p class="lede" style="font-size:26px;margin-top:22px">Less than the price of many things associated with private aviation.</p>
+        <button class="btn dark" type="button" data-stype>Become a Member</button>
+      </div>
+      <div>
+        <div class="eyebrow">Included</div>
+        <p><strong>Empty-leg alerts.</strong> For legs that appear to be empty.</p>
+        <p><strong>Member pricing.</strong> Which may be lower than normal charter pricing, unless it isn’t.</p>
+        <p><strong>Concierge access.</strong> A human may eventually become involved.</p>
+        <p><strong>Prestige dashboard.</strong> Dark mode, maps, little airplane icons. The works.</p>
+        <p class="tiny">Flights are subject to operator availability, repositioning needs, aircraft changes, operational constraints, price changes, taxes, fees and the inconvenient reality that an empty leg generally goes where the airplane already needs to go.</p>
+      </div>
+    </section>
+
+    <section id="academy" class="course">
+      <div class="wrap" style="padding:95px 0">
+        <div class="eyebrow">emptylegapp. institute</div>
+        <h2>Why merely buy the leg when you can become a broker?</h2>
+        <p class="lede">Turn your passion for forwarding PDFs, saying “checking availability,” and adding margin into a career.</p>
+        <div class="coursecard">
+          <strong>THE 7-FIGURE JET BROKER MASTERCLASS*</strong>
+          <p style="max-width:780px;margin-top:14px">Modules include: How To Type “TAIL?” In All Caps, Advanced Screenshotting, The Strategic Use of “Just Got Off The Phone With The Owner,” and Intro to Saying “We Have Direct Access.”</p>
+          <p class="tiny">*Course title describes ambition, not a guaranteed financial outcome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="wrap">
+        <div class="eyebrow">Questions from the public</div>
+        <h2>Frequently asked emptiness.</h2>
+        <details open><summary>Can I really fly private for $100?</summary><p>Sometimes unusual deals exist, but a repositioning flight is not a magic universal $100 private-jet ticket. Real empty-leg pricing depends on route, timing, aircraft, operator economics, and whether your plans happen to match the airplane’s.</p></details>
+        <details><summary>Can I choose where an empty leg goes?</summary><p>That would make it SO AWESOME right? </p></details>
+        <details><summary>Is this an original idea?</summary><p>We have chosen not to burden this page with the historical record.</p></details>
+        <details><summary>Is the technology proprietary?</summary><p>The exact mechanism by which we determine that zero passengers are aboard is among our most closely guarded secrets.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footbig">go nowhere.<br>beautifully.</div>
+      <div class="footrow">
+        <div class="wordmark">emptylegapp.</div>
+        <div class="tiny">© 2026 • PRIVATE AVIATION FOR PEOPLE WHO UNDERSTAND FLEXIBILITY MEANS “LEAVE RIGHT NOW.”</div>
+      </div>
+    </div>
+  </footer>
+
+<script src="emptylegapp.js"></script>
+</body>
+</html>
