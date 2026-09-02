@@ -10,13 +10,21 @@
   <style>
     body{
       min-height:100vh;display:grid;place-items:center;
-      padding:6vw;text-align:center
+      padding:clamp(24px,5vw,48px);text-align:center
     }
     .soon{
-      display:flex;flex-direction:column;align-items:center;gap:28px;
-      max-width:720px
+      display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3vw,28px);
+      width:min(960px,100%)
     }
-    .soon .sticker{width:min(220px,55vw);transform:rotate(-2deg)}
+    .soon .sticker{width:min(180px,42vw);transform:rotate(-2deg)}
+    .heroimg{
+      position:relative;width:100%;overflow:hidden;
+      border:1px solid var(--ink);border-radius:14px;background:#111
+    }
+    .heroimg video{
+      display:block;width:100%;height:auto;
+      max-height:min(62vh,640px);object-fit:contain;background:#0c0c0d
+    }
     h1{
       font:900 clamp(42px,10vw,96px)/.85 Georgia,serif;
       letter-spacing:-.06em;margin:0;text-transform:uppercase
@@ -27,6 +35,9 @@
 <body>
   <main class="soon">
     <div class="sticker"><img src="emptygonia.png" alt="emptylegapp."></div>
+    <div class="heroimg">
+      <video src="emptyheader.mp4" autoplay loop muted playsinline aria-label="emptylegapp. — coming soon"></video>
+    </div>
     <h1>Coming soon.</h1>
     <p>The plane was going anyway.</p>
   </main>
