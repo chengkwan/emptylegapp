@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jet Broker Story Generator™</title>
+<link rel="stylesheet" href="emptylegapp.css">
+<style>
+:root{
+  --paper:#f4efe5;
+  --ink:#09090a;
+  --orange:#ff5a30;
+  --yellow:#ffd84a;
+  --green:#c9ff77;
+  --blue:#173c77;
+  --muted:#726d64;
+  --line:#171717;
+}
+.ticker span{animation-duration:21s}
+footer{padding:72px 0;background:var(--green);color:var(--ink)}
+.tiny{max-width:930px;margin-top:28px;opacity:.7}
+.hero{padding:86px 0 64px;border-bottom:1px solid var(--line)}
+h1{font:900 clamp(66px,11vw,168px)/.72 Georgia,serif;letter-spacing:-.07em;margin:0;text-transform:uppercase}
+.lede{font-size:clamp(22px,2.6vw,40px);line-height:1.03;max-width:1180px;margin:34px 0 0;font-weight:800}
+.machine{display:grid;grid-template-columns:460px 1fr;border-bottom:1px solid var(--line)}
+.controls{padding:38px;border-right:1px solid var(--line);background:rgba(255,255,255,.18)}
+.controls h2,.output h2{font:900 34px/.95 Arial;letter-spacing:-.04em;margin:0 0 26px;text-transform:uppercase}
+.field{margin:0 0 22px}
+.field label{display:block;font:900 10px/1 Arial;letter-spacing:.13em;text-transform:uppercase;margin-bottom:9px}
+select,input,textarea{width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);padding:14px 13px;border-radius:0}
+textarea{min-height:90px;resize:vertical}
+.rangehead{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.rangevalue{font:900 12px/1 monospace}
+input[type=range]{padding:0;border:0;accent-color:var(--orange)}
+.scale{display:flex;justify-content:space-between;font:900 8px/1 Arial;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;color:var(--muted)}
+.generate{width:100%;border:1px solid var(--ink);background:var(--ink);color:white;padding:18px 16px;font:900 15px/1 Arial;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;margin-top:10px}
+.generate:hover{background:var(--orange);color:var(--ink)}
+.output{padding:38px 4vw;min-width:0}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);padding:8px 10px;font:900 9px/1 Arial;letter-spacing:.08em;text-transform:uppercase}
+.storycard{border:1px solid var(--line);background:#fffdf8}
+.storytop{display:flex;justify-content:space-between;gap:20px;padding:14px 16px;border-bottom:1px solid var(--line);font:900 10px/1 Arial;letter-spacing:.12em;text-transform:uppercase}
+.storybody{padding:34px;min-height:430px}
+.hook{font:900 clamp(30px,4vw,58px)/.92 Georgia,serif;letter-spacing:-.045em;margin:0 0 24px;max-width:920px}
+.story{font-size:20px;line-height:1.48;max-width:860px;white-space:pre-line}
+.lesson{font:900 25px/1.05 Arial;text-transform:uppercase;margin-top:30px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.badges span{background:var(--yellow);border:1px solid var(--line);padding:9px 10px;font:900 9px/1 Arial;letter-spacing:.08em;text-transform:uppercase}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.actions button{border:1px solid var(--line);background:transparent;padding:13px 10px;font:900 10px/1 Arial;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.actions button:hover{background:var(--green)}
+.detector{display:grid;grid-template-columns:1fr 310px;border-bottom:1px solid var(--line)}
+.detector .left{padding:72px 4vw;border-right:1px solid var(--line);background:var(--ink);color:white}
+.detector .right{padding:50px 32px;background:var(--orange)}
+.detector h2{font:900 clamp(48px,7vw,104px)/.8 Georgia,serif;letter-spacing:-.06em;margin:0 0 30px}
+.meter{height:24px;border:1px solid #777;position:relative;margin:24px 0 16px;overflow:hidden}
+.meter>div{height:100%;width:3.7%;background:var(--green);transition:width .7s ease}
+.readout{font:900 clamp(30px,4vw,56px)/.95 Arial;text-transform:uppercase}
+.score{font:900 clamp(70px,10vw,148px)/.75 Arial;letter-spacing:-.08em}
+.subscore{font:900 16px/1 Arial;text-transform:uppercase;margin-top:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.grid2>div{padding:60px 4vw}
+.grid2>div+div{border-left:1px solid var(--line)}
+.grid2 h3{font:900 clamp(34px,5vw,72px)/.88 Arial;letter-spacing:-.05em;margin:0 0 22px;text-transform:uppercase}
+.tropes{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.tropes div{padding:16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:900 11px/1.15 Arial;text-transform:uppercase}
+.tropes div:nth-child(2n){border-right:0}
+.tropes div:nth-last-child(-n+2){border-bottom:0}
+.api{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--ink);color:#eee;padding:22px;overflow:auto;white-space:pre}
+.foot{font:900 clamp(54px,9vw,132px)/.76 Arial;letter-spacing:-.075em;text-transform:uppercase}
+@media(max-width:980px){
+ .machine{grid-template-columns:1fr}.controls{border-right:0;border-bottom:1px solid var(--line)}
+ .detector{grid-template-columns:1fr}.detector .left{border-right:0;border-bottom:1px solid var(--line)}
+ .grid2{grid-template-columns:1fr}.grid2>div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:620px){.actions{grid-template-columns:1fr}.tropes{grid-template-columns:1fr}.tropes div{border-right:0}.tropes div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}.tropes div:last-child{border-bottom:0}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap navin">
+    <a class="sticker navmark" href="index.html"><img src="emptygonia.png" alt="emptylegapp."></a>
+    <div class="links">
+      <a href="story.html" aria-current="page">CONTENT GENERATOR</a>
+      <a href="jets.html">JET DECODER RING</a>
+      <a href="abcs.html">KNOW ABCs</a>
+      <a href="slackoff.html">MASTERCLASS</a>
+      <a href="api.html">API FOR JET HAVERS</a>
+      <a href="#">MERCH</a>
+      <button class="btn dark" type="button" data-stype>Join for <s>$4,999</s> FREE!</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="micro" style="margin-bottom:18px">Content Operations Platform™</div>
+    <h1>JET BROKER<br>STORY GENERATOR.</h1>
+    <p class="lede">Because apparently simply booking the airplane wasn't interesting enough.</p>
+  </div>
+</header>
+
+<div class="ticker"><span>BILLIONAIRE • 2:13 AM • ONE AIRCRAFT LEFT IN EUROPE • OWNER SAID NO • I MADE ONE CALL • RELATIONSHIPS • MOST BROKERS WOULDN'T UNDERSTAND • BILLIONAIRE • 2:13 AM • ONE AIRCRAFT LEFT IN EUROPE • OWNER SAID NO • I MADE ONE CALL • RELATIONSHIPS • MOST BROKERS WOULDN'T UNDERSTAND • </span></div>
+
+<section class="machine">
+  <aside class="controls">
+    <h2>Build Your Truth™</h2>
+
+    <div class="field">
+      <label>Aircraft</label>
+      <select id="aircraft">
+        <option>Gulfstream G650</option>
+        <option>Global 7500</option>
+        <option>Challenger 350</option>
+        <option>Phenom 300</option>
+        <option>King Air 350</option>
+        <option>Whatever jet sounds richest</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Location</label>
+      <select id="location">
+        <option>Monaco</option>
+        <option>Teterboro</option>
+        <option>Van Nuys</option>
+        <option>Aspen</option>
+        <option>Mykonos</option>
+        <option>Somewhere "remote"</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Type of rich person</label>
+      <select id="rich">
+        <option>A billionaire</option>
+        <option>A tech founder</option>
+        <option>A celebrity I cannot name</option>
+        <option>A family office principal</option>
+        <option>A professional athlete</option>
+        <option>Someone who "usually flies their own jet"</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Emergency</label>
+      <select id="emergency">
+        <option>Daughter stranded</option>
+        <option>Dog absolutely must get home</option>
+        <option>Board meeting moved up 90 minutes</option>
+        <option>Wedding crisis</option>
+        <option>Commercial flight was delayed</option>
+        <option>No actual emergency whatsoever</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <div class="rangehead"><label>Desired amount of bullshit</label><div class="rangevalue" id="rangevalue">INFLUENCER</div></div>
+      <input id="bullshit" type="range" min="0" max="4" value="3">
+      <div class="scale"><span>Plausible</span><span>LinkedIn</span><span>Instagram</span><span>Influencer</span><span>Grand Jury</span></div>
+    </div>
+
+    <div class="field">
+      <label>Optional dramatic detail</label>
+      <textarea id="detail" placeholder="e.g. the owner was asleep in St. Barts"></textarea>
+    </div>
+
+    <button class="generate" id="generate">GENERATE TRUE STORY THAT DEFINITELY HAPPENED</button>
+  </aside>
+
+  <div class="output">
+    <div class="status">
+      <span class="chip">AI CONTENT ENGINE: ARMED</span>
+      <span class="chip">VERIFIABILITY: OPTIONAL</span>
+      <span class="chip">HUMILITY: OFF</span>
+    </div>
+
+    <div class="storycard">
+      <div class="storytop"><span>Draft 001</span><span id="storyScore">Bullshit Index: 84/100</span></div>
+      <div class="storybody">
+        <div class="hook" id="hook">A billionaire called me at 2:13 AM.</div>
+        <div class="story" id="story">His daughter was stranded in Monaco.
+
+There was one G650 available in Europe.
+
+The owner said no.
+
+I said, “What if I wire you $180,000 right now?”
+
+Silence.
+
+Seven minutes later, the engines were running.</div>
+        <div class="lesson" id="lesson">This business isn't about jets. It's about relationships.</div>
+        <div class="badges" id="badges">
+          <span>BILLIONAIRE</span><span>2:00 AM PHONE CALL</span><span>OWNER SAID NO FIRST</span><span>IMPOSSIBLE AIRCRAFT</span><span>UNVERIFIABLE PRICE</span><span>VAGUE LIFE LESSON</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button data-action="more">MAKE MORE PREPOSTEROUS</button>
+      <button data-action="celebrity">ADD CELEBRITY WITHOUT NAMING THEM</button>
+      <button data-action="client">ADD “MY CLIENT” 6 MORE TIMES</button>
+      <button data-action="owner">MAKE OWNER SAY NO FIRST</button>
+      <button data-action="urgency">ADD FAKE URGENCY</button>
+      <button data-action="carousel">TURN INTO 9-SLIDE CAROUSEL</button>
+    </div>
+  </div>
+</section>
+
+<section class="detector">
+  <div class="left">
+    <div class="micro">Story Authenticity Detector™</div>
+    <h2>ANALYZING<br>STORY...</h2>
+    <div class="meter"><div id="meter"></div></div>
+    <div class="readout" id="readout">3.7% LIKELY TO HAVE OCCURRED</div>
+  </div>
+  <div class="right">
+    <div class="micro">Influencer Readiness</div>
+    <div class="score">100%</div>
+    <div class="subscore">EXCELLENT</div>
+  </div>
+</section>
+
+<section class="grid2">
+  <div>
+    <div class="micro">Required narrative components</div>
+    <h3>THE SEVEN SACRAMENTS OF JET CONTENT.</h3>
+    <div class="tropes">
+      <div>1. Call arrives after midnight</div>
+      <div>2. Client is incredibly wealthy</div>
+      <div>3. Nobody else can solve it</div>
+      <div>4. Aircraft allegedly does not exist</div>
+      <div>5. Owner initially says no</div>
+      <div>6. Broker makes "one call"</div>
+      <div>7. End with vague wisdom</div>
+      <div>Bonus: Never provide evidence</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="micro">API-ready mock structure</div>
+    <h3>HOOK YOUR TRAINED MODEL RIGHT HERE.</h3>
+    <div class="api">POST /api/generate-broker-story
+
+{
+  "aircraft": "Gulfstream G650",
+  "location": "Monaco",
+  "rich_person": "A billionaire",
+  "emergency": "Daughter stranded",
+  "bullshit_level": 3,
+  "detail": "owner was asleep in St. Barts"
+}
+
+EXPECTED JSON
+
+{
+  "hook": "...",
+  "story": "...",
+  "lesson": "...",
+  "badges": ["...", "..."],
+  "bullshit_score": 84,
+  "authenticity_percent": 3.7
+}</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">MOST BROKERS<br>WOULDN'T<br>UNDERSTAND.</div>
+    <a class="sticker" href="index.html" style="margin-top:40px"><img src="emptygonia.png" alt="emptylegapp."></a>
+    <p class="tiny">Satire. Generated fiction should not be represented as a real charter transaction, real client experience, celebrity interaction, or factual event. Please do not become the joke.</p>
+  </div>
+</footer>
+
+<script>
+const levels=["PLAUSIBLE","LINKEDIN","INSTAGRAM","INFLUENCER","GRAND JURY"];
+const slider=document.getElementById("bullshit");
+const rangevalue=document.getElementById("rangevalue");
+slider.addEventListener("input",()=>rangevalue.textContent=levels[+slider.value]);
+
+const banks = {
+  hooks:[
+    "A billionaire called me at 2:13 AM.",
+    "At 1:47 AM, my phone lit up with a number I wasn't supposed to have.",
+    "A founder worth nine figures texted me one word: “Help.”",
+    "Most people were asleep. My client was trying to leave Monaco.",
+    "I was halfway through dinner when a family office asked for the impossible."
+  ],
+  lessons:[
+    "This business isn't about jets. It's about relationships.",
+    "Aviation rewards the people who answer the phone.",
+    "You don't sell airplanes. You sell certainty.",
+    "Luxury is not the jet. Luxury is solving the unsolvable.",
+    "Most brokers sell flights. The Best Brokers TikTok."
+  ]
+};
+
+function makeStory(){
+  const aircraft=document.getElementById("aircraft").value;
+  const location=document.getElementById("location").value;
+  const rich=document.getElementById("rich").value;
+  const emergency=document.getElementById("emergency").value;
+  const level=+slider.value;
+  const detail=document.getElementById("detail").value.trim();
+  const time=["9:12 PM","11:38 PM","1:47 AM","2:13 AM","3:06 AM"][level];
+  const money=["$42,000","$76,000","$118,000","$180,000","$260,000"][level];
+  const minutes=[31,19,12,7,4][level];
+
+  let hook = level<2
+    ? `${rich} called me at ${time}.`
+    : banks.hooks[Math.floor(Math.random()*banks.hooks.length)];
+
+  let story = `${emergency} in ${location}.\n\nThere was allegedly one ${aircraft} that could make the mission work.\n\nThe owner said no.\n\nI made one call.\n\n“Wire ${money} now.”\n\nSilence.`;
+  if(detail) story += `\n\nOne complication: ${detail}.`;
+  story += `\n\n${minutes} minutes later, the airplane was moving.`;
+
+  if(level>=3) story += `\n\nNobody posted about the 14 people who said it couldn't be done.`;
+  if(level===4) story += `\n\nBy sunrise, three countries, two handlers, a fuel release, and one deeply confused accountant were involved.`;
+
+  const score=[38,55,69,84,97][level];
+  const authenticity=[42.0,23.4,11.8,3.7,0.8][level];
+
+  document.getElementById("hook").textContent=hook;
+  document.getElementById("story").textContent=story;
+  document.getElementById("lesson").textContent=banks.lessons[Math.floor(Math.random()*banks.lessons.length)];
+  document.getElementById("storyScore").textContent=`Bullshit Index: ${score}/100`;
+  document.getElementById("meter").style.width=`${authenticity}%`;
+  document.getElementById("readout").textContent=`${authenticity}% LIKELY TO HAVE OCCURRED`;
+
+  const badgeList=["RICH PERSON","OWNER SAID NO FIRST","ONE CALL","UNVERIFIABLE PRICE","FAKE URGENCY","VAGUE LIFE LESSON"];
+  if(level>=2) badgeList.splice(1,0,"AFTER MIDNIGHT");
+  if(level>=3) badgeList.push("MOST BROKERS WOULDN'T UNDERSTAND");
+  document.getElementById("badges").innerHTML=badgeList.map(x=>`<span>${x}</span>`).join("");
+}
+
+document.getElementById("generate").addEventListener("click",makeStory);
+
+document.querySelectorAll("[data-action]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const action=btn.dataset.action;
+    let story=document.getElementById("story").textContent;
+    if(action==="more") {
+      slider.value=Math.min(4,+slider.value+1); rangevalue.textContent=levels[+slider.value]; makeStory();
+    }
+    if(action==="celebrity") story += "\n\nA person whose name you absolutely know was also involved. I can't say more.";
+    if(action==="client") story += "\n\nMy client trusted me. My client needed speed. My client needed discretion. My client needed an answer. My client did not need excuses. My client got the jet.";
+    if(action==="owner") story = "The owner said no.\n\n" + story;
+    if(action==="urgency") story += "\n\nWe had 11 minutes.";
+    if(action==="carousel") story += "\n\n[SLIDE 2: THE CALL]\n[SLIDE 3: THE PROBLEM]\n[SLIDE 4: EVERYONE SAID NO]\n[SLIDE 5: ONE CALL]\n[SLIDE 6: THE WIRE]\n[SLIDE 7: WHEELS UP]\n[SLIDE 8: THE LESSON]\n[SLIDE 9: COMMENT 'JET' FOR MORE]";
+    document.getElementById("story").textContent=story;
+  });
+});
+</script>
+<script src="emptylegapp.js"></script>
+</body>
+</html>

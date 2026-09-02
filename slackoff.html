@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slackoff Jet University — Book Jets. Get Rich. Empty Legs Full Money..</title>
+<meta name="description" content="A satirical private jet broker masterclass landing page.">
+<link rel="stylesheet" href="emptylegapp.css">
+<style>
+:root{
+  --cream:#f4efe4;
+  --ink:#0b0b0c;
+  --red:#ff4b2b;
+  --blue:#153a73;
+  --green:#c9ff74;
+  --yellow:#ffd952;
+  --line:rgba(11,11,12,.18);
+  --paper:var(--cream);
+  --orange:var(--red);
+}
+nav,.nav,.ticker{border-color:var(--ink)}
+
+.hero{border-bottom:1px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;min-height:78vh}
+.hero-copy{padding:7vw 4vw 6vw 3vw;display:flex;flex-direction:column;justify-content:center}
+.hero-side{background:var(--blue);color:white;padding:5vw 4vw;display:flex;flex-direction:column;justify-content:space-between}
+.lede{font-size:clamp(22px,2.25vw,37px);line-height:1.08;max-width:950px}
+.hero-side .big{font:900 clamp(62px,8vw,126px)/.82 Arial;letter-spacing:-.075em;text-transform:uppercase}
+
+.pitch{padding:95px 0;border-bottom:1px solid var(--ink)}
+.pitchgrid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.pitchgrid>div{padding:56px}
+.pitchgrid>div+div{border-left:1px solid var(--ink)}
+.metric{font:900 clamp(86px,12vw,175px)/.8 Arial;letter-spacing:-.08em}
+.metric small{font-size:21px;letter-spacing:0}
+.claim{font:900 28px/.95 Arial;text-transform:uppercase}
+
+.ai{display:grid;grid-template-columns:.85fr 1.15fr;border-bottom:1px solid var(--ink)}
+.aicopy{padding:90px 4vw}
+.machine{background:var(--ink);color:white;padding:50px 4vw}
+.scan{border:1px solid #34373e;padding:24px;margin-top:25px}
+.row{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #34373e;padding:18px 0;font:900 15px/1 Arial;text-transform:uppercase}
+.row:last-child{border-bottom:1px solid #34373e}
+.badge{background:var(--green);color:var(--ink);font:900 11px/1 monospace;padding:7px 9px}
+.vibe{font:900 clamp(58px,8vw,120px)/.82 Arial;letter-spacing:-.07em;text-transform:uppercase;color:var(--green);margin-top:40px}
+
+.steps{padding:95px 0;border-bottom:1px solid var(--ink)}
+.stepgrid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
+.step{padding:30px;min-height:275px}
+.step+.step{border-left:1px solid var(--ink)}
+.num{font:900 13px/1 monospace;margin-bottom:58px}
+.step h3{font:900 26px/.95 Arial;text-transform:uppercase}
+.step p{font-size:14px;line-height:1.5}
+
+.math{background:var(--red);border-bottom:1px solid var(--ink)}
+.mathgrid{display:grid;grid-template-columns:1.15fr .85fr}
+.mathgrid>div{padding:90px 4vw}
+.mathgrid>div+div{border-left:1px solid var(--ink)}
+.fee{font:900 clamp(85px,12vw,178px)/.78 Arial;letter-spacing:-.085em}
+.fee small{display:block;font-size:16px;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;margin-top:20px}
+.free{font:900 clamp(64px,9vw,130px)/.78 Arial;letter-spacing:-.07em;text-transform:uppercase}
+
+.curriculum{padding:95px 0;border-bottom:1px solid var(--ink)}
+.course{border-top:1px solid var(--ink);display:grid;grid-template-columns:90px 1fr 180px;align-items:center;gap:24px;padding:23px 0}
+.course:last-child{border-bottom:1px solid var(--ink)}
+.course .cnum{font:900 12px/1 monospace}
+.course strong{font:900 clamp(19px,2.3vw,31px)/1 Arial;text-transform:uppercase}
+.course em{font:700 12px/1 Arial;text-align:right;text-transform:uppercase;letter-spacing:.1em}
+
+.testimonial{background:var(--blue);color:white;padding:100px 0;border-bottom:1px solid var(--ink)}
+blockquote{margin:0;font:italic 700 clamp(38px,5.5vw,82px)/.98 Georgia,serif;max-width:1250px}
+.attribution{margin-top:30px;font:900 11px/1 Arial;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+
+.cta{background:var(--green);padding:110px 0;border-bottom:1px solid var(--ink)}
+.mega{font:900 clamp(70px,11vw,168px)/.75 Arial;letter-spacing:-.085em;text-transform:uppercase;margin-bottom:38px}
+.cta .btn{background:var(--ink);color:white;padding:18px 22px}
+
+@media(max-width:900px){
+ .hero-grid,.pitchgrid,.ai,.mathgrid{grid-template-columns:1fr}
+ .pitchgrid>div+div,.mathgrid>div+div{border-left:0;border-top:1px solid var(--ink)}
+ .stepgrid{grid-template-columns:1fr 1fr}
+ .step:nth-child(3){border-left:0;border-top:1px solid var(--ink)}
+ .step:nth-child(4){border-top:1px solid var(--ink)}
+ .course{grid-template-columns:60px 1fr}.course em{display:none}
+}
+@media(max-width:560px){
+ .stepgrid{grid-template-columns:1fr}
+ .step+.step{border-left:0;border-top:1px solid var(--ink)}
+ .course{grid-template-columns:45px 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap navin">
+    <a class="sticker navmark" href="index.html"><img src="emptygonia.png" alt="emptylegapp."></a>
+    <div class="links">
+      <a href="story.html">CONTENT GENERATOR</a>
+      <a href="jets.html">JET DECODER RING</a>
+      <a href="abcs.html">KNOW ABCs</a>
+      <a href="slackoff.html" aria-current="page">MASTERCLASS</a>
+      <a href="api.html">API FOR JET HAVERS</a>
+      <a href="#">MERCH</a>
+      <button class="btn dark" type="button" data-stype>Join for <s>$4,999</s> FREE!</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Private Jet Broker Master Class</div>
+      <h1>BOOK JETS.<br>GET RICH.<br>+LAMBO.</h1>
+      <p class="lede">Our proprietary AI automates everything. All you need is a book of clients. Or not. Our Super Rich Guy Detection Algorithm™ GURANTEES to locate wealth drip clients for you. Agentic. </p>
+      <div style="margin-top:25px"><a class="btn dark" href="#join">Enroll in Slackoff</a></div>
+    </div>
+    <aside class="hero-side">
+      <div>
+        <div class="eyebrow">Required qualifications</div>
+        <div class="big">YOU<br>and $4999.</div>
+      </div>
+      <p class="tiny">This page is satire. No technology can guarantee clients, bookings, commissions, riches, or sufficiently immaculate vibes.</p>
+    </aside>
+  </div>
+</header>
+
+<div class="ticker">
+  <span>
+    MAKE MONEY WHILE SLACKING OFF • AI DOES THE THINKING • IMMACULATE VIBES • BOOK JETS GET RICH • 
+    MAKE MONEY WHILE SLACKING OFF • AI DOES THE THINKING • IMMACULATE VIBES • BOOK JETS GET RICH •
+  </span>
+</div>
+
+<section class="pitch">
+  <div class="wrap">
+    <div class="eyebrow">The business model</div>
+    <h2>THE SOFTWARE IS FREE.*</h2>
+    <div class="pitchgrid">
+      <div>
+        <div class="metric">$0<small>/mo</small></div>
+        <p class="claim">No monthly software fee.</p>
+        <p>You can access the platform without the emotional burden of another SaaS subscription.</p>
+      </div>
+      <div>
+        <div class="metric">42.069<small>%</small></div>
+        <p class="claim">Per transaction. Every booked trip.</p>
+        <p>We only win when you win. We simply win 42.069% every time you win.</p>
+        <p class="tiny">*“Free” refers to the lack of a recurring software subscription in this parody pricing model. Transaction fees still apply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai" class="ai">
+  <div class="aicopy">
+    <div class="eyebrow">Proprietary artificial intelligence</div>
+    <h2>YOU DON'T EVEN HAVE TO THINK.</h2>
+    <p class="lede" style="font-size:28px">Quotes. Follow-ups. Aircraft. Emails. Availability. Margin. Client persuasion. Existential dread.</p>
+    <p>The AI handles absolutely everything except responsibility, aviation regulations, operator performance, customer relationships, contractual obligations, and reality.</p>
+  </div>
+  <div class="machine">
+    <div class="eyebrow">Super Rich Guy Detection Algorithm™</div>
+    <div class="scan">
+      <div class="row"><span>Watches detected</span><span class="badge">VERY LARGE</span></div>
+      <div class="row"><span>Golf clubs detected</span><span class="badge">MANY</span></div>
+      <div class="row"><span>Says “my plane”</span><span class="badge">LIKELY</span></div>
+      <div class="row"><span>Asks price first</span><span class="badge">NO</span></div>
+      <div class="row"><span>Wealth certainty</span><span class="badge">VIBES</span></div>
+    </div>
+    <div class="vibe">IMMACULATE<br>VIBES.</div>
+    <p class="tiny">Detection results are fictional, satirical, non-financial, non-credit, and generally based on absolutely nothing.</p>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <div class="eyebrow">The proprietary workflow</div>
+    <h2>YOUR ENTIRE CAREER.<br>FOUR STEPS.</h2>
+    <div class="stepgrid">
+      <article class="step"><div class="num">01</div><h3>Acquire client.</h3><p>Have a book of clients. Or simply radiate an entrepreneurial frequency until one appears.</p></article>
+      <article class="step"><div class="num">02</div><h3>Press “Find Jet.”</h3><p>Our AI confidently generates computer activity while you do something else.</p></article>
+      <article class="step"><div class="num">03</div><h3>Add margin.</h3><p>A foundational aviation technology dating back to approximately forever.</p></article>
+      <article class="step"><div class="num">04</div><h3>Slack off.</h3><p>The system automates everything. You have now disrupted brokerage.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="economics" class="math">
+  <div class="mathgrid">
+    <div>
+      <div class="eyebrow">Simple economics</div>
+      <div class="free">FREE<br>SOFTWARE.</div>
+      <p class="lede" style="font-size:26px;margin-top:28px">No monthly fee. No setup fee. No enterprise seat licensing. Just one beautifully uncomplicated number.</p>
+    </div>
+    <div>
+      <div class="eyebrow">The beautifully uncomplicated number</div>
+      <div class="fee">42.069%<small>of every transaction booked through the platform</small></div>
+      <p style="font-weight:800;margin-top:30px">Because 13.5% felt insufficiently proprietary.</p>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum" class="curriculum">
+  <div class="wrap">
+    <div class="eyebrow">Curriculum</div>
+    <h2>AN ELITE EDUCATION IN DOING LESS.</h2>
+
+    <div class="course"><div class="cnum">001</div><strong>How To Type “TAIL?” In All Caps</strong><em>Foundational</em></div>
+    <div class="course"><div class="cnum">002</div><strong>Advanced Screenshotting</strong><em>Technical</em></div>
+    <div class="course"><div class="cnum">003</div><strong>Saying “Checking Availability” With Authority</strong><em>Leadership</em></div>
+    <div class="course"><div class="cnum">004</div><strong>The Strategic Use of “Direct Access”</strong><em>Enterprise</em></div>
+    <div class="course"><div class="cnum">005</div><strong>Margin: The Number Between You and the Operator</strong><em>Finance</em></div>
+    <div class="course"><div class="cnum">006</div><strong>How To Look Extremely Busy While AI Does It</strong><em>Capstone</em></div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="wrap">
+    <div class="eyebrow">Student outcome</div>
+    <blockquote>“Before Slackoff Jet University, I had no clients. Now I might even sell my own course (after I pay my watch rental).”</blockquote>
+    <div class="attribution">— Graduate, Cohort 01 • Name withheld because we haven't generated one yet</div>
+  </div>
+</section>
+
+<section id="join" class="cta">
+  <div class="wrap">
+    <div class="eyebrow">Admissions now open</div>
+    <div class="mega">BOOK JETS.<br>GET RICH.<br>SLACK OFF.</div>
+    <button class="btn" type="button" data-stype style="cursor:pointer">JOIN THE MASTER CLASS</button>
+    <p class="tiny" style="max-width:780px;margin-top:22px">No earnings are guaranteed. Private aviation brokerage involves real work, relationships, judgment, compliance, customer service, operational knowledge, and frequently answering your phone at terrible hours.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footbig">Slackoff Jet University.</div>
+    <div class="footrow">
+      <div class="brand">SJU<small>School of Applied Vibes</small></div>
+      <div class="tiny">© 2026 • ACCREDITED BY ABSOLUTELY NOBODY™</div>
+    </div>
+  </div>
+</footer>
+
+<script src="emptylegapp.js"></script>
+</body>
+</html>

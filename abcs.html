@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Know Your ABCs — emptylegapp. Free Education</title>
+<link rel="stylesheet" href="emptylegapp.css">
+<style>
+:root{--paper:#f5f0e5;--ink:#0b0b0c;--red:#ff4e2f;--yellow:#ffdc58;--blue:#183a72;--green:#caff76}
+.hero{border-bottom:1px solid var(--ink);padding:clamp(48px,8vw,90px) 0 clamp(40px,6vw,75px)}
+h1{font-size:clamp(48px,12vw,190px);line-height:.72;margin:0 0 35px}
+h2{font-size:clamp(36px,6vw,88px);line-height:.86;margin:0 0 22px}
+.eyebrow{margin-bottom:22px}
+.lede{font-size:clamp(20px,2.5vw,38px);line-height:1.08;max-width:1050px}
+.lesson{padding:clamp(48px,8vw,85px) 0}
+.notice{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin-bottom:clamp(40px,6vw,70px)}
+.notice>div{padding:clamp(22px,4vw,38px)}
+.notice>div+div{border-left:1px solid var(--ink);background:var(--red)}
+.big{font:900 clamp(38px,7vw,100px)/.8 Arial;letter-spacing:-.07em}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  border:1px solid var(--ink)
+}
+.card{
+  display:grid;
+  grid-template-columns:minmax(64px,100px) minmax(0,1fr) auto;
+  gap:clamp(12px,2vw,22px);
+  align-items:center;
+  padding:clamp(16px,2.4vw,24px);
+  border-bottom:1px solid var(--ink);
+  min-height:145px;
+  min-width:0
+}
+.card:nth-child(odd){border-right:1px solid var(--ink)}
+.card:nth-last-child(-n+2){border-bottom:0}
+.card > div{min-width:0}
+
+.letter{
+  position:relative;width:clamp(60px,8vw,76px);height:clamp(60px,8vw,76px);
+  display:flex;align-items:center;justify-content:center;
+  font:900 clamp(34px,5vw,46px)/1 Arial;letter-spacing:0;color:#fff;
+  background:linear-gradient(180deg,#3d3d3d 0%,#1a1a1a 55%,#111 100%);
+  border:3px solid #fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 rgba(0,0,0,.18);
+  text-shadow:0 1px 0 rgba(0,0,0,.45);flex-shrink:0
+}
+.letter::before{
+  content:"";position:absolute;inset:5px;border:2px solid var(--yellow);pointer-events:none
+}
+.morse{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:2px;max-width:calc(100% - 14px)
+}
+.morse i{display:block;background:var(--yellow);flex-shrink:0}
+.morse .dot{width:4px;height:4px;border-radius:50%}
+.morse .dash{width:8px;height:3px}
+
+.card h3{font:900 clamp(18px,2.2vw,24px)/.95 Arial;margin:0 0 8px;overflow-wrap:anywhere;word-break:break-word}
+.card p{font-size:13px;line-height:1.45;margin:0;max-width:430px}
+.card button{white-space:nowrap;justify-self:end}
+button{border:1px solid var(--ink);background:transparent;padding:12px;font:900 9px/1 Arial;letter-spacing:.12em;cursor:pointer}
+button:hover{background:var(--ink);color:white}
+
+.exam{background:var(--blue);color:white;padding:clamp(56px,8vw,95px) 0}
+.examgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:end}
+.exam .big{color:var(--green)}
+.tiny{margin-top:25px;max-width:800px}
+.foot{font:900 clamp(42px,9vw,130px)/.78 Georgia,serif;letter-spacing:-.06em}
+
+/* Tablet: keep 2 columns, tuck the SAY IT button under the copy */
+@media(max-width:1100px){
+  .card{
+    grid-template-columns:minmax(60px,76px) minmax(0,1fr);
+    grid-template-rows:auto auto;
+    align-items:start;
+    min-height:0
+  }
+  .card button{grid-column:2;justify-self:start;width:max-content;margin-top:4px}
+}
+
+/* Narrow: single column cards + stacked notice/exam */
+@media(max-width:760px){
+  .cards,.notice,.examgrid{grid-template-columns:1fr}
+  .notice>div+div{border-left:0;border-top:1px solid var(--ink)}
+  .card:nth-child(odd){border-right:0}
+  .card:nth-last-child(-n+2){border-bottom:1px solid var(--ink)}
+  .card:last-child{border-bottom:0}
+}
+
+/* Phone: tighter card stack */
+@media(max-width:480px){
+  .card{
+    grid-template-columns:56px minmax(0,1fr);
+    gap:12px;
+    padding:14px
+  }
+  .letter{width:56px;height:56px;font-size:32px;border-width:2px}
+  .letter::before{inset:4px;border-width:1.5px}
+  .morse{bottom:6px;gap:1.5px}
+  .morse .dot{width:3px;height:3px}
+  .morse .dash{width:6px;height:2px}
+  .card h3{font-size:18px}
+  .card p{font-size:12px}
+  .card button{padding:10px;font-size:8px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap navin">
+    <a class="sticker navmark" href="index.html"><img src="emptygonia.png" alt="emptylegapp."></a>
+    <div class="links">
+      <a href="story.html">CONTENT GENERATOR</a>
+      <a href="jets.html">JET DECODER RING</a>
+      <a href="abcs.html" aria-current="page">KNOW ABCs</a>
+      <a href="slackoff.html">MASTERCLASS</a>
+      <a href="api.html">API FOR JET HAVERS</a>
+      <a href="#">MERCH</a>
+      <button class="btn dark" type="button" data-stype>Join for <s>$4,999</s> FREE!</button>
+    </div>
+  </div>
+</nav>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Lesson 001 • Aviation Communications</div>
+<h1>KNOW YOUR<br>ABCs.</h1>
+<p class="lede">Want to speak in an aviation? Forget Alpha, Bravo, Charlie. Those words are difficult. We rebuilt the entire phonetic alphabet using words everybody already knows.</p>
+</div></header>
+<div class="ticker"><span>APPLE BOY CAT DODECAHEDRON EMPTY FLABBERGASTED GOBBLE HARRY POTTER INCANDESCENT JAY • APPLE BOY CAT DODECAHEDRON EMPTY FLABBERGASTED GOBBLE HARRY POTTER INCANDESCENT JAY • </span></div>
+
+<main class="lesson"><div class="wrap">
+<div class="notice"><div><div class="eyebrow">Old aviation</div><div class="big">ALPHA<br>BRAVO<br>CHARLIE?</div></div><div><div class="eyebrow">New aviation</div><div class="big">APPLE.<br>BOY.<br>CAT.</div><p><strong>Dont sound like a Nerd..</strong></p></div></div>
+<div class="eyebrow">The Slackoff International Phonetic Alphabet™</div>
+<h2>VERNACULAR. CRUCIAL.</h2>
+<div class="cards"><article class="card"><div class="letter">A</div><div><h3>APPLE</h3><p>Allegedly the first word in aviation.</p></div><button type="button" aria-label="Hear A as APPLE" data-say="A. APPLE.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">B</div><div><h3>BOY</h3><p>Not Bravo. We checked.</p></div><button type="button" aria-label="Hear B as BOY" data-say="B. BOY.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">C</div><div><h3>CAT</h3><p>Used when the radio requires feline precision.</p></div><button type="button" aria-label="Hear C as CAT" data-say="C. CAT.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">D</div><div><h3>DODECAHEDRON</h3><p>Twelve faces. Zero drag coefficient.</p></div><button type="button" aria-label="Hear D as DODECAHEDRON" data-say="D. DODECAHEDRON.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">E</div><div><h3>EMPTY</h3><p>The natural state of a repositioning flight.</p></div><button type="button" aria-label="Hear E as EMPTY" data-say="E. EMPTY.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">F</div><div><h3>FLABBERGASTED</h3><p>Standard response to a charter quote.</p></div><button type="button" aria-label="Hear F as FLABBERGASTED" data-say="F. FLABBERGASTED.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">G</div><div><h3>GOBBLE</h3><p>Read back immediately. Preferably twice.</p></div><button type="button" aria-label="Hear G as GOBBLE" data-say="G. GOBBLE.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">H</div><div><h3>HARRY POTTER</h3><p>Internationally recognized wizarding waypoint.</p></div><button type="button" aria-label="Hear H as HARRY POTTER" data-say="H. HARRY POTTER.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">I</div><div><h3>INCANDESCENT</h3><p>When the vibes are extremely illuminated.</p></div><button type="button" aria-label="Hear I as INCANDESCENT" data-say="I. INCANDESCENT.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">J</div><div><h3>JAY</h3><p>pronounced J-AY or JAE or Jh-ay</p></div><button type="button" aria-label="Hear J as Jay" data-say="J. Jay.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">K</div><div><h3>KARTUPELIS</h3><p>Someone's spudtacular cousin.</p></div><button type="button" aria-label="Hear K as Kartupelis" data-say="K. Kartupelis.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">L</div><div><h3>LEG</h3><p>The whole reason we're here.</p></div><button type="button" aria-label="Hear L as LEG" data-say="L. LEG.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">M</div><div><h3>MONEY</h3><p>Required for most phases of flight.</p></div><button type="button" aria-label="Hear M as MONEY" data-say="M. MONEY.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">N</div><div><h3>NACHO</h3><p>Negative. But with cheese.</p></div><button type="button" aria-label="Hear N as NACHO" data-say="N. NACHO.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">O</div><div><h3>OMAKASE</h3><p>Chef's choice. Trust the process.</p></div><button type="button" aria-label="Hear O as OMAKASE" data-say="O. OMAKASE.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">P</div><div><h3>POPTATAMUS</h3><p>Not a hippo. We checked.</p></div><button type="button" aria-label="Hear P as Poptatamus" data-say="P. Poptatamus.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">Q</div><div><h3>QUICHE</h3><p>For when Quebec sounds too Canadian.</p></div><button type="button" aria-label="Hear Q as QUICHE" data-say="Q. QUICHE.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">R</div><div><h3>RICH GUY</h3><p>Primary traffic detected by our proprietary systems.</p></div><button type="button" aria-label="Hear R as RICH GUY" data-say="R. RICH GUY.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">S</div><div><h3>SUPERCALAFRAGALISTIC</h3><p>Even though the sound of it is something quite atrocious.</p></div><button type="button" aria-label="Hear S as Supercalafragalistic" data-say="S. Supercalafragalistic.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">T</div><div><h3>TURTLENECK</h3><p>Mandatory founder uniform at aviation technology launches.</p></div><button type="button" aria-label="Hear T as TURTLENECK" data-say="T. TURTLENECK.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">U</div><div><h3>UMBRELLA</h3><p>Uniform was unavailable.</p></div><button type="button" aria-label="Hear U as UMBRELLA" data-say="U. UMBRELLA.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">V</div><div><h3>VIBES</h3><p>Our most accurate navigational instrument.</p></div><button type="button" aria-label="Hear V as VIBES" data-say="V. VIBES.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">W</div><div><h3>WÄRMERRÜCKGEWINNUNG</h3><p>German for “heat recovery.” Also how you sound when you finally close the deal.</p></div><button type="button" aria-label="Hear W as Wärmerückgewinnung" data-say="W. Wärmerückgewinnung.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">X</div><div><h3>XPIALADOCIOUS</h3><p>Finally, one everybody already knows.</p></div><button type="button" aria-label="Hear X as EXCELLENT" data-say="expialadocious">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">Y</div><div><h3>YACHT</h3><p>A boat that may indicate charter demand.</p></div><button type="button" aria-label="Hear Y as YACHT" data-say="Y. YACHT.">🔊 SAY IT</button></article>
+<article class="card"><div class="letter">Z</div><div><h3>ZUCCHINI</h3><p>Zulu, but farm-to-table.</p></div><button type="button" aria-label="Hear Z as ZUCCHINI" data-say="Z. ZUCCHINI.">🔊 SAY IT</button></article></div>
+<p class="tiny">Educational satire only. Do not use this alphabet for actual aviation radio communications, ATC instructions, dispatch, emergency communications, or anything else where “Harry Potter” could create operational confusion.</p>
+</div></main>
+
+<section class="exam"><div class="wrap examgrid">
+<div><div class="eyebrow">Final examination</div><h2>CAN YOU SPEAK IN AN AVIATION?</h2><p class="lede">Your tail number is N420EL. Please read it back using the proprietary alphabet.</p></div>
+<div><div class="eyebrow">Correct answer</div><div class="big">NACHO<br>4 2 0<br>EMPTY<br>LEG</div><p class="tiny">Congratulations. You are now approximately aviation.</p></div>
+</div></section>
+
+<footer><div class="wrap"><div class="foot">FREE KNOWLEDGE.<br>UR WELCOME.</div>
+    <a class="sticker" href="index.html" style="margin-top:40px"><img src="emptygonia.png" alt="emptylegapp."></a>
+    <p class="tiny">Slackoff Jet University • School of Applied Vibes • Accredited by Absolutely Nobody™</p></div></footer>
+
+<script src="emptylegapp.js"></script>
+<script>
+(() => {
+  const morse = {
+    A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',
+    K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',
+    U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'
+  };
+  document.querySelectorAll('.letter').forEach(el => {
+    const code = morse[el.textContent.trim()];
+    if (!code) return;
+    const strip = document.createElement('span');
+    strip.className = 'morse';
+    strip.setAttribute('aria-hidden', 'true');
+    for (const sym of code) {
+      const mark = document.createElement('i');
+      mark.className = sym === '.' ? 'dot' : 'dash';
+      strip.appendChild(mark);
+    }
+    el.appendChild(strip);
+  });
+})();
+</script>
+</body></html>

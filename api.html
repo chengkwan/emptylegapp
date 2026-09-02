@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>emptylegapp. API — Push Leg. Get Rich.</title>
+<link rel="stylesheet" href="emptylegapp.css">
+<style>
+:root{
+  --paper:#f3efe6;
+  --ink:#0a0a0b;
+  --orange:#ff5b2e;
+  --purple:#2b1767;
+  --pink:#d5369c;
+  --line:rgba(10,10,11,.18);
+  --green:#b7ff6a;
+}
+
+.ticker{background:var(--orange)}.ticker span{animation-duration:16s}
+.hero{border-bottom:1px solid var(--ink)}
+.hero-copy{padding:7vw 0 5vw;display:flex;flex-direction:column;justify-content:center}
+.hero-outcome{position:relative;overflow:hidden;background:var(--ink);color:white;padding:5vw 0 4.5vw;border-top:1px solid var(--ink)}
+.hero-outcome .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.hero-outcome .big{font:900 clamp(56px,10vw,140px)/.82 Arial;letter-spacing:-.07em;text-align:right}
+.wealth-icons{position:absolute;inset:0;pointer-events:none;z-index:1}
+.wealth-icons span{position:absolute;font-size:clamp(28px,4vw,56px);opacity:.9;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35));animation:wealth-float 7s ease-in-out infinite}
+.wealth-icons span:nth-child(1){left:6%;top:18%;animation-delay:0s}
+.wealth-icons span:nth-child(2){left:18%;top:62%;font-size:clamp(34px,5vw,68px);animation-delay:-1.2s}
+.wealth-icons span:nth-child(3){left:34%;top:28%;animation-delay:-2.4s}
+.wealth-icons span:nth-child(4){left:48%;top:70%;animation-delay:-3.1s}
+.wealth-icons span:nth-child(5){left:62%;top:22%;font-size:clamp(36px,5.5vw,72px);animation-delay:-1.8s}
+.wealth-icons span:nth-child(6){left:74%;top:58%;animation-delay:-4.2s}
+.wealth-icons span:nth-child(7){left:86%;top:30%;animation-delay:-2.7s}
+.wealth-icons span:nth-child(8){left:92%;top:72%;animation-delay:-5s}
+.wealth-icons span:nth-child(9){left:26%;top:82%;animation-delay:-3.8s}
+.wealth-icons span:nth-child(10){left:56%;top:12%;animation-delay:-4.6s}
+@keyframes wealth-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+.lede{font-size:clamp(22px,2.25vw,37px);line-height:1.08;max-width:930px}
+
+.arch{padding:90px 0;border-bottom:1px solid var(--ink)}
+.archgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink)}
+.archcopy{padding:55px}
+.stack{background:var(--purple);color:white;padding:55px}
+.stackline{border-top:1px solid rgba(255,255,255,.35);padding:18px 0;display:flex;justify-content:space-between;gap:20px;font:900 20px/1 Arial;text-transform:uppercase}
+.stackline:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
+.badge{font:900 12px/1 monospace;background:var(--green);color:var(--ink);padding:7px 9px}
+
+.flow{padding:95px 0;border-bottom:1px solid var(--ink)}
+.flowbox{display:grid;grid-template-columns:repeat(7,1fr);align-items:stretch;border:1px solid var(--ink)}
+.node,.arrow{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.node{font:900 17px/1.1 Arial;text-transform:uppercase}
+.arrow{background:var(--ink);color:white;font:900 25px/1 monospace}
+.node:nth-child(1){background:#fff}
+.node:nth-child(3){background:var(--orange)}
+.node:nth-child(5){background:var(--pink);color:white}
+.node:nth-child(7){background:var(--green)}
+.smallcaps{font:900 11px/1 Arial;letter-spacing:.14em;text-transform:uppercase}
+
+.code-sec{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ink)}
+.code-copy{padding:80px 4vw}
+.code-panel{background:#0b0b0c;color:#f7f7f2;padding:50px 4vw;font:15px/1.7 "Courier New",monospace;overflow:auto}
+.code-panel .comment{color:#7f7f87}
+.code-panel .key{color:#ff8a65}
+.code-panel .str{color:#b7ff6a}
+.code-panel .ok{color:#7bdcff}
+
+.security{padding:95px 0;border-bottom:1px solid var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink)}
+.card{padding:34px;min-height:270px}
+.card + .card{border-left:1px solid var(--ink)}
+.card:nth-child(4){border-left:0;border-top:1px solid var(--ink)}
+.card:nth-child(n+4){border-top:1px solid var(--ink)}
+.card h3{font:900 28px/.95 Arial;text-transform:uppercase}
+.card p{font-size:15px;line-height:1.5}
+
+.cta{background:var(--orange);padding:110px 0;border-bottom:1px solid var(--ink)}
+.cta .mega{font:900 clamp(70px,11vw,170px)/.75 Arial;letter-spacing:-.08em;text-transform:uppercase;margin-bottom:35px}
+.cta .btn{background:var(--ink);color:#fff;padding:18px 22px}
+
+@media(max-width:900px){
+  .hero-outcome .wrap{grid-template-columns:1fr;gap:24px}
+  .hero-outcome .big{text-align:left}
+  .archgrid,.code-sec{grid-template-columns:1fr}
+  .flowbox{grid-template-columns:1fr}
+  .arrow{min-height:70px;transform:none}
+  .cards{grid-template-columns:1fr}
+  .card + .card,.card:nth-child(4){border-left:0}
+  .card + .card{border-top:1px solid var(--ink)}
+}
+
+.workrich{position:absolute;inset:0;display:grid;place-items:center;background:var(--green);color:var(--ink);font:900 clamp(80px,22vw,260px)/.8 Arial;letter-spacing:-.08em;opacity:0;pointer-events:none;transition:opacity .15s}
+.workbox.rich .workrich{opacity:1;animation:shake .4s ease-in-out 3}
+@keyframes shake{25%{transform:translate(-6px,3px) rotate(-1deg)}75%{transform:translate(6px,-3px) rotate(1deg)}}
+.keycard{border-top:1px solid var(--green);padding:22px;background:#0b0b0c}
+.keycard[hidden]{display:none}
+.keycard code{display:block;font:900 clamp(14px,2.4vw,26px)/1.3 "Courier New",monospace;color:var(--green);word-break:break-all;margin-bottom:16px}
+.keycard button{border:1px solid var(--green);background:var(--green);color:var(--ink);padding:12px 16px;font:900 11px/1 Arial;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.keycard button:hover{background:transparent;color:var(--green)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap navin">
+    <a class="sticker navmark" href="index.html"><img src="emptygonia.png" alt="emptylegapp."></a>
+    <div class="links">
+      <a href="story.html">CONTENT GENERATOR</a>
+      <a href="jets.html">JET DECODER RING</a>
+      <a href="abcs.html">KNOW ABCs</a>
+      <a href="slackoff.html">MASTERCLASS</a>
+      <a href="api.html" aria-current="page">API FOR JET HAVERS</a>
+      <a href="#">MERCH</a>
+      <button class="btn dark" type="button" data-stype>Join for <s>$4,999</s> FREE!</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-copy">
+    <div class="eyebrow">Operator API</div>
+    <h1>ARE YOU AN OPERATOR WITH EMPTY FUCKING LEGS?</h1>
+    <p class="lede">Guys. You need to sell them. Your airplane is flying somewhere. There are no dudes in it. We have dudes.</p>
+    <div style="margin-top:24px"><button class="btn dark" type="button" id="joinapi">Join the API</button></div>
+  </div>
+  <aside class="hero-outcome">
+    <div class="wealth-icons" aria-hidden="true">
+      <span>💰</span><span>💎</span><span>💵</span><span>✨</span><span>🏆</span>
+      <span>💸</span><span>💎</span><span>🤑</span><span>💰</span><span>✨</span>
+    </div>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Projected operator outcome*</div>
+        <div class="big">SUPER<br>RICH.</div>
+      </div>
+      <p class="tiny" style="max-width:420px;margin:0">*Not an actual projection. Revenue depends on demand, route, timing, operator economics, pricing, aircraft, availability, and whether any human being wants to go where the airplane already needs to go.</p>
+    </div>
+  </aside>
+</header>
+
+<div class="ticker">
+  <span>
+    PUSH LEG • GET RICH • PUSH LEG • GET RICH • PUSH LEG • GET RICH • PUSH LEG • GET RICH • PUSH LEG • GET RICH •
+    PUSH LEG • GET RICH • PUSH LEG • GET RICH • PUSH LEG • GET RICH • PUSH LEG • GET RICH •
+  </span>
+</div>
+
+<section id="stack" class="arch">
+  <div class="wrap">
+    <div class="eyebrow">Enterprise technology</div>
+    <h2>THE MOST ADVANCED API IN PRIVATE AVIATION.</h2>
+    <div class="archgrid">
+      <div class="archcopy">
+        <p class="lede">Built on our proprietary <strong>SOC 7™ REST PUSH PULL DOUBLE VIBE TEXT STACK™</strong>.</p>
+        <p>Send your empty legs directly into the emptylegapp. global leg ecosystem using military-grade JSON, operator-grade webhooks, and an amount of confidence typically reserved for people who own a Series A deck.</p>
+        <p class="tiny">The terms “SOC 7,” “military-grade JSON,” and “Double Vibe Text Stack” are satirical and are not security certifications.</p>
+      </div>
+      <div class="stack">
+        <div class="eyebrow">Stack status: extremely secure</div>
+        <div class="stackline"><span>SOC 7™</span><span class="badge">7 SOCS</span></div>
+        <div class="stackline"><span>REST</span><span class="badge">RESTFUL</span></div>
+        <div class="stackline"><span>PUSH</span><span class="badge">LEG OUT</span></div>
+        <div class="stackline"><span>PULL</span><span class="badge">MONEY IN</span></div>
+        <div class="stackline"><span>DOUBLE VIBE</span><span class="badge">ENABLED</span></div>
+        <div class="stackline"><span>TEXT STACK™</span><span class="badge">JSON-ISH</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <div class="eyebrow">Architecture</div>
+    <h2>IT'S BASICALLY THIS.</h2>
+    <div class="flowbox">
+      <div class="node">YOUR<br>EMPTY<br>LEGS</div>
+      <div class="arrow">→</div>
+      <div class="node">DOUBLE VIBE<br>THICCTEK STACK™</div>
+      <div class="arrow">↔</div>
+      <div class="node">PROPRIETARY SKY<br>LEG CLOUD™</div>
+      <div class="arrow">→</div>
+      <div class="node">DUDES<br>+<br>$$$$$$$$</div>
+    </div>
+  </div>
+</section>
+
+<section id="docs" class="code-sec">
+  <div class="code-copy">
+    <div class="eyebrow">Developer experience</div>
+    <h2>POST LEG.<br>GET RICH.</h2>
+    <p class="lede" style="font-size:28px">The entire integration is one endpoint and a heroic amount of confidence.</p>
+    <p>Tell us where the airplane is, where it needs to go, whether it is empty, and how aggressively you would like money to happen.</p>
+    <button class="btn dark" id="watchwork" type="button" style="margin-top:22px">CLICK TO WATCH WORK</button>
+  </div>
+  <div class="code-panel">
+<span class="comment">// Create empty leg</span><br>
+POST /v7/leg<br><br>
+{<br>
+&nbsp;&nbsp;<span class="key">"from"</span>: <span class="str">"TEB"</span>,<br>
+&nbsp;&nbsp;<span class="key">"to"</span>: <span class="str">"VNY"</span>,<br>
+&nbsp;&nbsp;<span class="key">"empty"</span>: <span class="ok">true</span>,<br>
+&nbsp;&nbsp;<span class="key">"guys"</span>: <span class="ok">0</span>,<br>
+&nbsp;&nbsp;<span class="key">"money_wanted"</span>: <span class="str">"YES"</span><br>
+}<br><br>
+<span class="comment">// Response</span><br>
+HTTP/1.1 200 VERY SUCCESSFUL<br><br>
+{<br>
+&nbsp;&nbsp;<span class="key">"leg_detected"</span>: <span class="ok">true</span>,<br>
+&nbsp;&nbsp;<span class="key">"guys_found"</span>: <span class="str">"MANY"</span>,<br>
+&nbsp;&nbsp;<span class="key">"operator_rich"</span>: <span class="ok">true</span><br>
+}
+  </div>
+</section>
+
+<section id="security" class="security">
+  <div class="wrap">
+    <div class="eyebrow">Trust center</div>
+    <h2>YOUR LEGS ARE SAFE WITH US.</h2>
+    <div class="cards">
+      <div class="card"><h3>SOC 7™</h3><p>Seven SOCs. Most companies stop at two. We kept going.</p></div>
+      <div class="card"><h3>256-BIT DOUBLE ENCRYPTION</h3><p>We encrypt it. Then we encrypt the encryption. It's extremely encrypted.</p></div>
+      <div class="card"><h3>ZERO TRUST</h3><p>We don't trust the user. We don't trust the browser. We don't even trust ourselves.</p></div>
+      <div class="card"><h3>RESTFUL API</h3><p>Your data works hard. It deserves rest.</p></div>
+      <div class="card"><h3>WEBHOOKS</h3><p>We do not know why they are called this, but enterprise buyers expect them.</p></div>
+      <div class="card"><h3>SINGLE SIGN-ON</h3><p>Sign on once. Incredible. Civilization may never recover.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="cta">
+  <div class="wrap">
+    <div class="eyebrow">Operator onboarding</div>
+    <div class="mega">STOP FLYING EMPTY.<br>START PUSHING LEG.</div>
+    <button class="btn" id="reqkeys" type="button" style="background:var(--ink);color:#fff;padding:18px 22px;cursor:pointer">REQUEST API KEYS</button>
+    <p class="tiny" style="max-width:760px;margin-top:22px">Financial outcomes depend on numerous factors, including whether anybody actually wants to go where your airplane is already going.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footbig">GET /RICH</div>
+    <div class="footrow">
+      <div class="wordmark">emptylegapp.</div>
+      <div class="tiny">© 2026 • PRIVATE AVIATION'S MOST ADVANCED DOUBLE VIBE TEXT STACK™</div>
+    </div>
+  </div>
+</footer>
+
+<div class="work" id="work" hidden>
+  <div class="workbox">
+    <div class="worktop"><span>DOUBLE VIBE TEXT STACK™ • LIVE</span><button type="button" id="workclose">✕</button></div>
+    <pre class="worklog" id="worklog"></pre>
+    <div class="workrich" id="workrich">RICH!</div>
+  </div>
+</div>
+
+<div class="work" id="keygen" hidden>
+  <div class="workbox">
+    <div class="worktop"><span>SUPER KEY 420BIT GENERATOR™ • ENTROPY: VIBES</span><button type="button" id="keyclose">✕</button></div>
+    <pre class="worklog" id="keylog"></pre>
+    <div class="keycard" id="keycard" hidden>
+      <div class="eyebrow" style="color:var(--green);margin-bottom:10px">YOUR SUPER KEY™ • 420-BIT • DO NOT SHARE • DO SHARE</div>
+      <code id="keyval">QWxsIHlvdXIgYmFzZSBhcmUgYmVsb25nIHRvIHVz</code>
+      <button type="button" id="keycopy">COPY KEY</button>
+    </div>
+  </div>
+</div>
+
+<script src="emptylegapp.js"></script>
+<script>
+(() => {
+  const work = document.getElementById('work');
+  const box  = work.querySelector('.workbox');
+  const log  = document.getElementById('worklog');
+  const rnd  = (a,b)=>a+Math.random()*(b-a);
+  const hex  = n=>Array.from({length:n},()=>'0123456789abcdef'[Math.random()*16|0]).join('');
+  const lines = [
+    ['dim','$ emptylegapp --push-leg --confidence=MAXIMUM'],
+    ['',   'Initializing DOUBLE VIBE TEXT STACK™ v7.0.1'],
+    ['ok', '  ✓ SOC 1 SOC 2 SOC 3 SOC 4 SOC 5 SOC 6 SOC 7 ......... 7/7 SOCS'],
+    ['',   'Handshake with PROPRIETARY LEG CLOUD™'],
+    ['dim','  → TLS 1.3 ... JSON (military-grade) ... vibes: DOUBLE'],
+    ['ok', '  ✓ leg_detected: true  (TEB → VNY, guys: 0)'],
+    ['',   'Encrypting leg .................................. done'],
+    ['',   'Encrypting the encryption ....................... done'],
+    ['warn','  ! ZERO TRUST: we do not trust ourselves. proceeding anyway.'],
+    ['',   'Scanning global guy ecosystem'],
+    ['dim','  scanning KTEB ......... 14 guys'],
+    ['dim','  scanning KVNY ......... 31 guys'],
+    ['dim','  scanning LinkedIn ..... 9,214 guys (unverified)'],
+    ['pink','  ☆ SUPER RICH GUY DETECTED  watches: VERY LARGE  golf: MANY'],
+    ['',   'Negotiating ....'],
+    ['dim','  owner said no'],
+    ['dim','  made one call'],
+    ['dim','  silence'],
+    ['ok', '  ✓ owner said yes'],
+    ['',   'Materializing money ............'],
+    ['ok', '  ✓ $$$$$$$$ (amount: YES)'],
+    ['ok', 'HTTP/1.1 200 VERY SUCCESSFUL'],
+    ['',   'operator_rich: '],
+  ];
+  let timer;
+  function run(){
+    log.innerHTML=''; box.classList.remove('rich'); work.hidden=false;
+    let i=0;
+    const step=()=>{
+      if(i>=lines.length){
+        log.lastChild.textContent+='true'; log.lastChild.classList.remove('cur');
+        timer=setTimeout(()=>{ box.classList.add('rich');
+          if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Rich.');u.rate=.7;u.pitch=.6;speechSynthesis.speak(u);} },500);
+        return;
+      }
+      log.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
+      const [cls,txt]=lines[i++];
+      const el=document.createElement('div'); el.className=(cls||'')+' cur';
+      el.textContent=txt.replace(/\.{4,}/g, m=>m)+(txt.includes('scanning')?'  '+hex(6):'');
+      log.appendChild(el); log.scrollTop=log.scrollHeight;
+      timer=setTimeout(step, txt==='  silence'?1400:rnd(120,520));
+    };
+    step();
+  }
+  function close(){ work.hidden=true; clearTimeout(timer); speechSynthesis?.cancel?.(); }
+  document.getElementById('watchwork').addEventListener('click',run);
+  document.getElementById('workclose').addEventListener('click',close);
+  work.addEventListener('click',e=>{ if(e.target===work) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !work.hidden) close(); });
+})();
+</script>
+<script>
+(() => {
+  const m=document.getElementById('keygen'), log=document.getElementById('keylog'),
+        card=document.getElementById('keycard'), val=document.getElementById('keyval');
+  const KEY='QWxsIHlvdXIgYmFzZSBhcmUgYmVsb25nIHRvIHVz';
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const b64=n=>Array.from({length:n},()=>'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'[Math.random()*64|0]).join('');
+  const lines=[
+    ['dim','$ superkey --bits=420 --entropy=vibes --soc=7'],
+    ['','Warming up entropy pool'],
+    ['dim','  reading /dev/vibes ............. ok'],
+    ['dim','  reading /dev/urandom ........... unnecessary'],
+    ['dim','  sampling watches ............... VERY LARGE'],
+    ['','Generating 420-bit key (256 bits + 164 bits of confidence)'],
+    ['ok','  ✓ bits 0–255     hardware'],
+    ['ok','  ✓ bits 256–419   vibes'],
+    ['','Double encrypting'],
+    ['dim','  encrypt ......... done'],
+    ['dim','  encrypt again ... done'],
+    ['warn','  ! ZERO TRUST: key does not trust you either'],
+    ['','Registering key with PROPRIETARY LEG CLOUD™'],
+    ['ok','  ✓ HTTP/1.1 201 KEY EXTREMELY CREATED'],
+    ['pink','Rendering key .......'],
+  ];
+  let t,spin;
+  function run(){
+    log.innerHTML=''; card.hidden=true; m.hidden=false; let i=0;
+    const step=()=>{
+      log.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
+      if(i>=lines.length){
+        let n=0; card.hidden=false;
+        spin=setInterval(()=>{ val.textContent=b64(40); if(++n>18){clearInterval(spin); val.textContent=KEY;
+          if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Key. Generated. All your base.');u.rate=.75;u.pitch=.6;speechSynthesis.speak(u);} } },70);
+        return;
+      }
+      const [cls,txt]=lines[i++]; const el=document.createElement('div');
+      el.className=(cls||'')+' cur'; el.textContent=txt; log.appendChild(el); log.scrollTop=log.scrollHeight;
+      t=setTimeout(step, rnd(140,480));
+    };
+    step();
+  }
+  function close(){ m.hidden=true; clearTimeout(t); clearInterval(spin); speechSynthesis?.cancel?.(); }
+  document.getElementById('reqkeys').addEventListener('click',run);
+  document.getElementById('joinapi').addEventListener('click',run);
+  document.getElementById('keyclose').addEventListener('click',close);
+  m.addEventListener('click',e=>{ if(e.target===m) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !m.hidden) close(); });
+  document.getElementById('keycopy').addEventListener('click',async e=>{
+    try{ await navigator.clipboard.writeText(KEY); e.target.textContent='COPIED. YOU ARE NOW AN OPERATOR.'; }
+    catch{ e.target.textContent='SELECT IT YOURSELF. ZERO TRUST.'; }
+    setTimeout(()=>e.target.textContent='COPY KEY',2200);
+  });
+})();
+</script>
+</body>
+</html>
