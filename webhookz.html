@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEBH00KS</title>
+<style>
+:root{
+  --paper:#f3eee5;
+  --ink:#111;
+  --line:#1c1c1c;
+  --blue:#1479ff;
+  --green:#1f9d55;
+  --red:#c62828;
+  --terminal:#0d1117;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+}
+.wrap{
+  width:min(1180px,94vw);
+  margin:0 auto;
+  padding:34px 0 70px;
+}
+.kicker{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(64px,9vw,118px);
+  line-height:.88;
+  letter-spacing:-.05em;
+  margin:0 0 18px;
+}
+.lede{
+  font-size:18px;
+  line-height:1.45;
+  max-width:780px;
+  margin-bottom:28px;
+}
+.shell{
+  border:1px solid var(--line);
+  background:var(--paper);
+}
+.head{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:14px 18px;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--line);
+}
+.block{
+  padding:28px;
+}
+.block:first-child{border-right:1px solid var(--line)}
+.block h2{
+  font-size:28px;
+  margin:0 0 10px;
+}
+.block p{
+  margin:0 0 18px;
+  font-size:14px;
+  line-height:1.5;
+}
+.stat{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:14px;
+  padding:9px 0;
+  border-top:1px solid #c9c3b8;
+  font-size:13px;
+}
+.stat:first-of-type{border-top:0}
+.cast{
+  border:0;
+  background:#111;
+  color:#fff;
+  padding:14px 18px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.1em;
+  cursor:pointer;
+}
+.cast:hover{background:#262626}
+
+#matrix{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  width:100%;height:100%;
+  opacity:0;transition:opacity .45s ease;
+  background:#0d1117
+}
+#matrix.on{opacity:1}
+.terminal{
+  position:relative;
+  background:var(--terminal);
+  color:#d6dde5;
+  min-height:640px;
+  padding:26px;
+  font-family:"Courier New",monospace;
+  overflow:hidden;
+}
+.termbar{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:#7f8b99;
+  font-size:12px;
+  margin-bottom:18px;
+}
+pre{
+  margin:0;
+  font-size:clamp(9px,1.45vw,16px);
+  line-height:1.08;
+  white-space:pre;
+}
+.water{color:#58a6ff}
+.boat{color:#e6edf3}
+.hook{color:#f2cc60}
+.leg{color:#7ee787}
+.dim{color:#6e7681}
+.bad{color:#ff7b72}
+.good{color:#7ee787}
+.status{
+  margin-top:20px;
+  border:1px solid #343b44;
+  background:#151a20;
+  padding:16px 18px;
+  min-height:96px;
+}
+.status strong{
+  display:block;
+  font-size:16px;
+  color:#fff;
+  margin-bottom:6px;
+}
+.status span{
+  font-size:13px;
+  color:#9aa4b2;
+  line-height:1.5;
+}
+.footer{
+  margin-top:18px;
+  color:#6f7882;
+  font-size:11px;
+  border-top:1px solid #2b3138;
+  padding-top:12px;
+}
+@media(max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .block:first-child{border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">WEBH00KS</div>
+  <h1>WEBH00KS.</h1>
+  <p class="lede">We do not know why they are called this. Enterprise buyers expect them. Ours fish for empty legs.</p>
+
+  <section class="shell">
+    <div class="head">
+      <span>EMPTY LEG ACQUISITION SYSTEM</span>
+      <span>HOOK STATUS: BAITED</span>
+    </div>
+
+    <div class="grid">
+      <div class="block">
+        <h2>WEBHOOK STATUS</h2>
+        <div class="stat"><span>Hook deployed</span><b>YES</b></div>
+        <div class="stat"><span>Internet conditions</span><b>MODERATE</b></div>
+        <div class="stat"><span>Empty legs observed</span><b id="observed">47</b></div>
+        <div class="stat"><span>Empty legs hooked</span><b id="hooked">3</b></div>
+        <div class="stat"><span>Authentication bait</span><b>Bearer Token</b></div>
+        <div class="stat"><span>Endpoint anchored</span><b>YES</b></div>
+        <div class="stat"><span>Enterprise Webhook License</span><b>$14,995/YR</b></div>
+      </div>
+
+      <div class="block">
+        <h2>CAST FOR EMPTY LEGS</h2>
+        <p>Drop the webh00k into the internet and wait for a repositioning opportunity to swim by.</p>
+        <button class="cast" id="cast">CAST WEBHOOK</button>
+      </div>
+    </div>
+
+    <div class="terminal" id="termbox">
+      <canvas id="matrix" aria-hidden="true"></canvas>
+      <div class="termbar">
+        <span>/webhookz/empty-leg-fishery</span>
+        <span>DEPTH: INTERNET</span>
+      </div>
+
+<pre id="scene">
+<span class="boat">                  __/___
+            _____/______|
+    _______/___EMPTY.FIND_|____
+            \             /
+~~~~~~~~~~~~~\___________/~~~~~~~~~~~~~~~~</span>
+<span class="hook">                  |
+                  |
+                  J
+                  |</span>
+
+<span class="water">        ~ ~ ~ ~ SEA OF EMPTINESS ~ ~ ~ ~</span>
+
+<span class="leg">   &lt;&gt;&lt;  KTEB → KPBI   G450   EMPTY LEG
+                     &lt;&gt;&lt;  KLAS → KVNY   CL300   EMPTY LEG
+      &lt;&gt;&lt;  KDAL → KASE   XLS+    EMPTY LEG</span>
+
+<span class="dim">        waiting for repositioning opportunities...</span>
+</pre>
+
+      <div class="status" id="status">
+        <strong>WEBHOOK READY.</strong>
+        <span>Cast when emotionally prepared.</span>
+      </div>
+
+      <div class="footer">
+        NOTE: Empty legs may be catch-and-release. Tuvoli not included.
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const cast=document.getElementById('cast');
+const scene=document.getElementById('scene');
+const status=document.getElementById('status');
+const observed=document.getElementById('observed');
+const hooked=document.getElementById('hooked');
+
+const catches=[
+  {route:'KTEB → KPBI', aircraft:'G450', result:'GOOD', note:'HTTP 200 — NICE CATCH.'},
+  {route:'KLAS → KVNY', aircraft:'CL300', result:'GOOD', note:'EVENT SUCCESSFULLY HOOKED.'},
+  {route:'KDAL → KASE', aircraft:'XLS+', result:'BAD', note:'THE ONE THAT GOT AWAY.'},
+  {route:'KSDL → KSNA', aircraft:'CJ3+', result:'BAD', note:'Wrong direction. Thrown back.'},
+  {route:'KHPN → KMIA', aircraft:'G550', result:'GOOD', note:'Rare specimen. Alert the broker.'}
+];
+
+let busy=false, hookCount=3, obs=47;
+
+function frameBoat(line, fish=''){
+  return `<span class="boat">                  __/___
+            _____/______|
+    _______/___EMPTY.GET_|____
+            \\             /
+~~~~~~~~~~~~~\\___________/~~~~~~~~~~~~~~~~</span>
+<span class="hook">                  |
+                  |
+${line}
+                  |</span>
+
+<span class="water">        ~ ~ ~ ~ THE INTERNET ~ ~ ~ ~</span>
+
+${fish}`;
+}
+
+const canvas=document.getElementById('matrix');
+const termbox=document.getElementById('termbox');
+const ctx=canvas.getContext('2d');
+const glyphs='EMPTYLEG';
+let rows=0,drops=[],raf=0,raining=false;
+
+function sizeMatrix(){
+  const r=termbox.getBoundingClientRect();
+  canvas.width=Math.max(1,Math.floor(r.width));
+  canvas.height=Math.max(1,Math.floor(r.height));
+  rows=Math.ceil(canvas.height/14);
+  drops=Array.from({length:rows},()=>Math.random()*-20);
+}
+
+function rain(){
+  if(!raining)return;
+  ctx.fillStyle='rgba(13,17,23,.08)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.font='14px "Courier New",monospace';
+  for(let i=0;i<drops.length;i++){
+    const ch=glyphs[Math.floor(drops[i]+i)%glyphs.length];
+    ctx.fillStyle=Math.random()>.92?'#d8fbff':'#00e5ff';
+    ctx.fillText(ch,drops[i]*14,i*14);
+    drops[i]=drops[i]*14>canvas.width && Math.random()>.96?0:drops[i]+.22;
+  }
+  raf=requestAnimationFrame(rain);
+}
+
+function startMatrix(){
+  sizeMatrix();
+  raining=true;
+  canvas.classList.add('on');
+  cancelAnimationFrame(raf);
+  ctx.fillStyle='#0d1117';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  rain();
+}
+
+function stopMatrix(){
+  canvas.classList.remove('on');
+  raining=false;
+  cancelAnimationFrame(raf);
+}
+
+window.addEventListener('resize',()=>{ if(raining) sizeMatrix(); });
+
+cast.onclick=()=>{
+  if(busy)return;
+  busy=true;
+  cast.textContent='CASTING...';
+  status.innerHTML='<strong>HOOK DEPLOYED.</strong><span>Searching the internet for a suspiciously cheap reposition.</span>';
+  startMatrix();
+
+  scene.innerHTML=frameBoat('                  J');
+
+  setTimeout(()=>{
+    scene.innerHTML=frameBoat('                  J',
+      `<span class="leg">                           &lt;&gt;&lt;  EMPTY LEG DETECTED</span>`);
+    status.innerHTML='<strong>EMPTY LEG DETECTED.</strong><span>Remain calm. Do not spook the operator.</span>';
+  },1100);
+
+  setTimeout(()=>{
+    const c=catches[Math.floor(Math.random()*catches.length)];
+    scene.innerHTML=frameBoat(
+      `                  J----<><`,
+      `<span class="leg">                 ${c.route}   ${c.aircraft}</span>`
+    );
+
+    obs++;
+    observed.textContent=obs;
+
+    if(c.result==='GOOD'){
+      hookCount++;
+      hooked.textContent=hookCount;
+      status.innerHTML=`<strong class="good">${c.note}</strong><span>${c.route} · ${c.aircraft}<br>Empty leg successfully hooked. Broker notified unnecessarily.</span>`;
+    }else{
+      status.innerHTML=`<strong class="bad">WEBHOOK DELIVERY FAILED.</strong><span>Reason: ${c.note}<br>Retrying whenever someone claims the aircraft is “already going there anyway.”</span>`;
+    }
+
+    stopMatrix();
+    cast.textContent='CAST AGAIN';
+    busy=false;
+  },2400);
+};
+</script>
+</body>
+</html>

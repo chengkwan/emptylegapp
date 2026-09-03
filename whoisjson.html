@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who is JSON anyway?</title>
+<style>
+:root{
+  --paper:#f3eee5;
+  --ink:#111;
+  --line:#1e1e1e;
+  --terminal:#0e1114;
+  --ghost:#d6dde5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+}
+.wrap{
+  width:min(1120px,94vw);
+  margin:0 auto;
+  padding:34px 0 70px;
+}
+.kicker{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(58px,9vw,116px);
+  line-height:.88;
+  letter-spacing:-.05em;
+  margin:0 0 20px;
+}
+.lede{
+  font-size:18px;
+  line-height:1.45;
+  max-width:760px;
+  margin-bottom:28px;
+}
+.frame{
+  border:1px solid var(--line);
+  background:var(--paper);
+}
+.header{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:14px 18px;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.bio{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  border-bottom:1px solid var(--line);
+}
+.card{
+  padding:28px;
+  border-right:1px solid var(--line);
+}
+.card h2{
+  margin:0 0 18px;
+  font-size:28px;
+}
+.row{
+  display:grid;
+  grid-template-columns:110px 1fr;
+  gap:12px;
+  font-size:13px;
+  border-top:1px solid #c9c3b8;
+  padding:10px 0;
+}
+.row:first-of-type{border-top:0}
+.label{font-weight:800}
+.quote{
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.quote .big{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:32px;
+  line-height:1.08;
+  margin-bottom:14px;
+}
+.quote .small{
+  color:#666;
+  font-size:13px;
+}
+.terminal{
+  background:var(--terminal);
+  color:var(--ghost);
+  min-height:560px;
+  padding:28px;
+  font-family:"Courier New",monospace;
+  overflow:auto;
+}
+.termline{
+  font-size:13px;
+  color:#7f8b99;
+  margin-bottom:18px;
+}
+.ascii{
+  font-size:clamp(9px,1.5vw,16px);
+  line-height:1.02;
+  white-space:pre;
+  color:#d6dde5;
+  text-align:center;
+  margin:0 auto;
+}
+.cry{
+  margin:26px auto 0;
+  max-width:760px;
+  border:1px solid #3b424b;
+  padding:18px 20px;
+  color:#fff;
+  background:#15191e;
+  font-size:18px;
+  line-height:1.45;
+}
+.cry strong{
+  color:#ff8f8f;
+}
+.cursor{
+  animation:blink .8s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+.flicker{
+  animation:flicker 5s infinite;
+}
+@keyframes flicker{
+  0%,18%,22%,24%,53%,55%,100%{opacity:1}
+  20%,23%,54%{opacity:.45}
+}
+.footer{
+  border-top:1px solid #2a3037;
+  margin-top:22px;
+  padding-top:12px;
+  color:#6f7882;
+  font-size:11px;
+}
+@media(max-width:760px){
+  .bio{grid-template-columns:1fr}
+  .card{border-right:0;border-bottom:1px solid var(--line)}
+  .quote .big{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">SINGLE SIGN-ON / IDENTITY SERVICES</div>
+  <h1>WHO IS JSON ANYWAY?</h1>
+  <p class="lede">Everyone asks for JSON. Nobody asks how JSON is doing.</p>
+
+  <section class="frame">
+    <div class="header">
+      <span>IDENTITY RESOLUTION SERVICE</span>
+      <span>SUBJECT: JAYSEN/ JSON / UNCLEAR</span>
+    </div>
+
+    <div class="bio">
+      <div class="card">
+        <h2>WHOIS RECORD</h2>
+        <div class="row"><div class="label">NAME</div><div>Jaysen</div></div>
+        <div class="row"><div class="label">ALIAS</div><div>JSON</div></div>
+        <div class="row"><div class="label">TYPE</div><div>Possibly object</div></div>
+        <div class="row"><div class="label">STATUS</div><div>Frequently requested</div></div>
+        <div class="row"><div class="label">MOOD</div><div>Unstructured</div></div>
+        <div class="row"><div class="label">SCHEMA</div><div>Emotionally unavailable</div></div>
+      </div>
+
+      <div class="quote">
+        <div class="big">“They keep saying <em>give me JSON</em>. Nobody says <em>what can JSON give himself?</em>”</div>
+        <div class="small">— identity provider, last seen near an abandoned endpoint</div>
+      </div>
+    </div>
+
+    <div class="terminal flicker">
+      <div class="termline">&gt; whois json</div>
+
+<pre class="ascii">
+                         .-^^^^^^^^^^^^-.
+                      .-'                '-.
+                    .'                      '.
+                   /      _..------.._       \
+                  /     .'            '.      \
+                 |     /   .-======-.   \      |
+                 |    |   /  _    _  \   |     |
+                 |    |  |   o    o   |  |     |
+                 |    |  |      ^     |  |     |
+                 |    |  |    .---.   |  |     |
+                 |     \  \   '---'  /  /      |
+                  \     '._'--------'_.`       /
+                   '.        /||\            .'
+                     '-.___ / || \ _____.-'
+                          /   ||   \
+                         /    ||    \
+                        /     ||     \
+                       /______||______\
+                          /   /\   \
+                         /___/  \___\
+
+                    [ HOCKEY MASK DETECTED ]
+                   [ IDENTITY STILL UNRESOLVED ]
+</pre>
+
+      <div class="cry">
+        <strong>JAYSEN:</strong> “Everyone asks of me, but what can I ask of anyone?”
+      </div>
+
+      <div class="cry">
+        <strong>SYSTEM:</strong> Invalid syntax.<br>
+        Expected: <code>{"request":"data"}</code><br><br>
+        <strong>JAYSEN:</strong> “See?”<span class="cursor">█</span>
+      </div>
+
+      <div class="footer">
+        WHOISJSON v13.0 · Friday-compatible · feelings not RFC compliant
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

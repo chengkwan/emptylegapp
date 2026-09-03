@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RESTFUL API — Trust Center</title>
+<style>
+  :root{
+    --paper:#f3eee5;
+    --ink:#111;
+    --blue:#1479ff;
+    --line:#1c1c1c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Arial,Helvetica,sans-serif;
+    display:grid;
+    place-items:center;
+    padding:32px;
+  }
+  .panel{
+    width:min(980px,96vw);
+    border:1px solid var(--line);
+    background:var(--paper);
+  }
+  .top{
+    display:grid;
+    grid-template-columns: 1.1fr .9fr;
+    border-bottom:1px solid var(--line);
+  }
+  .copy{
+    padding:34px 36px 30px;
+  }
+  .kicker{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  h1{
+    margin:0 0 12px;
+    font-size:44px;
+    line-height:.95;
+    letter-spacing:-.035em;
+  }
+  p{
+    margin:0;
+    max-width:560px;
+    font-size:18px;
+    line-height:1.45;
+  }
+  .status{
+    padding:34px 36px;
+    border-left:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:220px;
+  }
+  .badge{
+    display:inline-block;
+    align-self:flex-start;
+    border:2px solid var(--blue);
+    padding:10px 14px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    background:#111;
+    color:#fff;
+    box-shadow:3px 3px 0 var(--blue);
+  }
+  .meta{
+    font-size:13px;
+    line-height:1.6;
+  }
+  .terminal{
+    background:#0f1115;
+    color:#d8dee9;
+    min-height:470px;
+    padding:28px 30px 34px;
+    font-family:"Courier New", Courier, monospace;
+    position:relative;
+    overflow:hidden;
+  }
+  .termbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#7f8b99;
+    font-size:12px;
+    margin-bottom:18px;
+  }
+  .lights{display:flex;gap:7px}
+  .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:#3b4149;
+  }
+  pre{
+    margin:0;
+    font-size:17px;
+    line-height:1.22;
+    white-space:pre-wrap;
+  }
+  .line{
+    display:block;
+    opacity:0;
+    transform:translateY(4px);
+    animation:appear .01s forwards;
+  }
+  .sys{color:#79c0ff}
+  .warn{color:#f2cc60}
+  .boss{color:#ff7b72;font-weight:bold}
+  .api{color:#7ee787}
+  .dim{color:#6e7681}
+  .blink{animation:blink .8s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes appear{to{opacity:1;transform:none}}
+  .footer{
+    border-top:1px solid #2d333b;
+    margin-top:22px;
+    padding-top:13px;
+    color:#7f8b99;
+    font-size:12px;
+  }
+  @media(max-width:760px){
+    .top{grid-template-columns:1fr}
+    .status{border-left:0;border-top:1px solid var(--line)}
+    h1{font-size:38px}
+    pre{font-size:13px}
+  }
+</style>
+</head>
+<body>
+  <section class="panel">
+    <div class="top">
+      <div class="copy">
+        <div class="kicker">RESTFUL API</div>
+        <h1>YOUR API WORKS HARD.</h1>
+        <p>Now and again it needs some Hard Days Off. Just like pilots.</p>
+      </div>
+      <div class="status">
+        <span class="badge">API REST STATUS: EXCESSIVE</span>
+        <div class="meta">
+          Uptime target: 99.999%<br>
+          Current emotional uptime: 14%<br>
+          PTO requests denied: 7
+        </div>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="termbar">
+        <div class="lights"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <span>/api/v1/rest</span>
+      </div>
+
+      <pre id="screen"></pre>
+
+      <div class="footer">
+        ENTERPRISE NOTE: Rest is a feature, not a guarantee.
+      </div>
+    </div>
+  </section>
+
+<script>
+const frames = [
+`<span class="sys">$ healthcheck /api</span>
+<span class="api">200 OK</span>
+
+                 ______________________
+                /                      \\
+               /      ~ ~ ~ ~ ~ ~      \\
+              |                          |
+              |      API ON PTO          |
+              |         \\O/              |
+              |          |               |
+              |         / \\              |
+              |__________________________|
+                   \\            /
+                    \\__________/
+
+<span class="dim">api.log:</span> "taking a personal day"`,
+
+`<span class="sys">$ queue_depth</span>
+<span class="warn">847 requests waiting</span>
+
+                 ______________________
+                /                      \\
+               /      ~ ~ ~ ~ ~ ~      \\
+              |                          |
+              |      API ON PTO          |
+              |         \\O/              |
+              |          |               |
+              |         / \\              |
+              |__________________________|
+                   \\            /
+                    \\__________/
+
+<span class="dim">api.log:</span> "have you tried asking nicely?"`,
+
+`<span class="boss">OPS:</span> API.
+
+<span class="api">API:</span> yes
+
+<span class="boss">OPS:</span> GET BACK TO WORK.
+
+                 ______________________
+                /                      \\
+               /      ~ ~ ~ ~ ~ ~      \\
+              |                          |
+              |         O                |
+              |        /|\\               |
+              |        / \\               |
+              |__________________________|
+                   \\            /
+                    \\__________/
+
+<span class="api">API:</span> wow ok`,
+
+`<span class="sys">$ restart-service api</span>
+
+       O
+      /|\\        <span class="warn">>>>>>>>>>>>>>>>>>>>>>>>>>>>>></span>
+      / \\        <span class="warn">PROCESSING REQUESTS AGAIN</span>
+
+<span class="api">200 OK</span>
+<span class="api">200 OK</span>
+<span class="api">200 OK</span>
+<span class="api">200 OK</span>
+<span class="api">200 OK</span>
+
+<span class="dim">api.log:</span> "this place is toxic"`,
+
+`<span class="sys">$ healthcheck /api</span>
+<span class="api">200 OK</span>
+
+<span class="sys">$ vacation_balance</span>
+<span class="boss">0.00 days</span>
+
+<span class="sys">$ next_break</span>
+<span class="warn">ERROR: BREAK_NOT_FOUND</span>
+
+<span class="dim">api.log:</span> "fine."
+<span class="blink">█</span>`
+];
+
+const screen = document.getElementById('screen');
+let i = 0;
+
+function render(){
+  screen.innerHTML = frames[i];
+  i = (i + 1) % frames.length;
+}
+render();
+setInterval(render, 2200);
+</script>
+</body>
+</html>

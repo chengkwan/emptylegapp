@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human Verification</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif;color:#202124}
+.wrap{width:min(680px,94vw)} .card{background:#fff;border:1px solid #d9dde3;border-radius:6px;box-shadow:0 2px 14px #0002;overflow:hidden}
+.head{padding:22px 24px 16px;border-bottom:1px solid #eceff3}.eyebrow{font-size:12px;font-weight:700;color:#1a73e8;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:7px 0 5px;font-size:24px;font-weight:500}.sub{margin:0;color:#6f747c;font-size:13px}.challenge{padding:22px 24px}
+.prompt{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-bottom:14px}.tries{font-size:11px;color:#9aa0a6}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.swatch{aspect-ratio:1;border:1px solid #0002;border-radius:3px;cursor:pointer;transition:.08s}
+.swatch:hover{transform:scale(1.06);box-shadow:0 2px 7px #0004;z-index:2}.error{display:none;margin-top:14px;background:#fce8e6;border:1px solid #f3c2bd;color:#a50e0e;padding:10px 12px;border-radius:4px;font-size:12px}.error.show{display:block}
+.hint{display:none;margin-top:14px;padding:12px;border:1px solid #d9dde3;border-radius:4px;background:#fafbfc;align-items:center;gap:12px}.hint.show{display:flex}
+.chip{width:64px;height:72px;background:#009681;border:1px solid #bbb;position:relative;box-shadow:inset 0 -20px 0 #fff}.chip:after{content:"PANTONE® 3283 C";position:absolute;left:4px;bottom:5px;font-size:6px;font-weight:700}
+.hintcopy{font-size:12px;line-height:1.45;color:#5f6368}.hintcopy strong{display:block;color:#202124;font-size:13px}
+.foot{padding:12px 24px;border-top:1px solid #eceff3;color:#9aa0a6;font-size:10px}.fine{text-align:center;color:#a0a4aa;font-size:10px;margin-top:10px}
+.flash{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:99}.flash.show{animation:bg .55s}.flash span{opacity:0;background:#d93025;color:#fff;border:4px solid #fff;padding:20px 34px;font-size:34px;font-weight:900;box-shadow:0 8px 40px #0005}.flash.show span{animation:txt .55s}
+@keyframes bg{25%{background:#d93025bb}100%{background:transparent}}@keyframes txt{0%{opacity:0;transform:scale(.7) rotate(-3deg)}20%,75%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(.95)}}
+.shake{animation:shake .35s}@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card" id="card">
+<div class="head"><div class="eyebrow">Verification required</div><h1>Confirm you are a human</h1><p class="sub">This quick challenge helps us distinguish humans from automated systems.</p></div>
+<div class="challenge">
+<div class="prompt"><strong id="question">What is your favorite color?</strong><span class="tries" id="tries">Attempt 1 of ∞</span></div>
+<div class="grid" id="grid"></div>
+<div class="error" id="error"></div>
+<div class="hint" id="hint"><div class="chip"></div><div class="hintcopy"><strong>Hint: your favorite color is PANTONE® 3283 C.</strong>We found this in your verified preference profile. Select the matching color above.</div></div>
+</div>
+<div class="foot">Challenge ID: CLR-8F2A-64 · Human Preference Integrity System</div>
+</div>
+<div class="fine">Colors may vary based on display calibration, ambient light, emotional state, and honesty.</div>
+</div>
+<div class="flash" id="flash"><span>NOPE. WRONG.</span></div>
+<script>
+const grid=document.getElementById('grid'),error=document.getElementById('error'),hint=document.getElementById('hint'),question=document.getElementById('question'),tries=document.getElementById('tries'),flash=document.getElementById('flash'),card=document.getElementById('card');
+let attempt=1,locked=false;
+const pantone='#009681';
+
+function palette(){
+ grid.innerHTML='';
+ const bases=Array.from({length:8},()=>Math.floor(Math.random()*360));
+ const slot=attempt>=2?Math.floor(Math.random()*64):-1;
+ for(let i=0;i<64;i++){
+  const family=Math.floor(i/8),shade=i%8;
+  let c=i===slot?pantone:`hsl(${(bases[family]+Math.random()*12-6+360)%360} ${58+Math.random()*24}% ${35+shade*4+Math.random()*3}%)`;
+  const b=document.createElement('button'); b.className='swatch'; b.style.background=c; b.onclick=reject; grid.appendChild(b);
+ }
+}
+function reject(){
+ if(locked)return; locked=true;
+ flash.classList.remove('show'); void flash.offsetWidth; flash.classList.add('show');
+ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+ setTimeout(()=>{
+  attempt++;
+  error.classList.add('show');
+  if(attempt===2){
+   error.textContent='Incorrect. The palette has been refreshed for security reasons.';
+   hint.classList.add('show');
+   question.textContent='What is your favorite color? Try harder.';
+  }else if(attempt===3){
+   error.innerHTML='Incorrect. <strong>Hint shown below.</strong> This should be easy now.';
+   question.textContent='Select PANTONE® 3283 C.';
+  }else if(attempt===4){
+   error.textContent='Incorrect. That was visually similar to PANTONE® 3283 C, but not spiritually identical.';
+   question.textContent='No, the OTHER PANTONE® 3283 C.';
+  }else{
+   const msgs=['Incorrect. Your monitor may be lying to you.','Incorrect. Please recalibrate your eyes.','Incorrect. PANTONE® 3283 C would know if you loved it.','Incorrect. Color preference mismatch detected.','Incorrect. Your favorite color has been updated.'];
+   error.textContent=msgs[(attempt-5)%msgs.length];
+   question.textContent=['Select your favorite color.','Select PANTONE® 3283 C.','Prove that teal means something to you.','Choose correctly.','What is your favorite color?'][attempt%5];
+  }
+  tries.textContent=`Attempt ${attempt} of ∞`;
+  palette(); locked=false;
+ },430);
+}
+palette();
+</script>
+</body>
+</html>
