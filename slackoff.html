@@ -23,7 +23,17 @@ nav,.nav,.ticker{border-color:var(--ink)}
 .hero{border-bottom:1px solid var(--ink)}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;min-height:78vh}
 .hero-copy{padding:7vw 4vw 6vw 3vw;display:flex;flex-direction:column;justify-content:center}
-.hero-side{background:var(--blue);color:white;padding:5vw 4vw;display:flex;flex-direction:column;justify-content:space-between}
+.hero-side{
+  padding:5vw 4vw;display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+  background:url(redmono.png) center/min(420px,70vw) repeat;color:#fff
+}
+.hero-side .stampbox{
+  background:var(--ink);color:#fff;border:1px solid #fff;
+  padding:clamp(18px,2.5vw,28px);width:fit-content;max-width:100%;
+  box-shadow:4px 4px 0 rgba(0,0,0,.35)
+}
+.hero-side .stampbox .eyebrow{margin-bottom:14px;opacity:.75}
+.hero-side .stampbox.tinybox{padding:14px 16px;max-width:360px}
 .lede{font-size:clamp(22px,2.25vw,37px);line-height:1.08;max-width:950px}
 .hero-side .big{font:900 clamp(62px,8vw,126px)/.82 Arial;letter-spacing:-.075em;text-transform:uppercase}
 
@@ -116,11 +126,11 @@ blockquote{margin:0;font:italic 700 clamp(38px,5.5vw,82px)/.98 Georgia,serif;max
       <div style="margin-top:25px"><a class="btn dark" href="#join">Enroll in Slackoff</a></div>
     </div>
     <aside class="hero-side">
-      <div>
+      <div class="stampbox">
         <div class="eyebrow">Required qualifications</div>
         <div class="big">YOU<br>and $4999.</div>
       </div>
-      <p class="tiny">This page is satire. No technology can guarantee clients, bookings, commissions, riches, or sufficiently immaculate vibes.</p>
+      <p class="tiny stampbox tinybox">This page is satire. No technology can guarantee clients, bookings, commissions, riches, or sufficiently immaculate vibes.</p>
     </aside>
   </div>
 </header>
