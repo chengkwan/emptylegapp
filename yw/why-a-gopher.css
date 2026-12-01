@@ -1,0 +1,154 @@
+.gofer-editorial-hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding-block: clamp(30px, 6vw, 78px);
+  border-bottom: 1px solid var(--line);
+}
+
+.gofer-editorial-heading h1 {
+  font-size: clamp(54px, 8.5vw, 124px);
+}
+
+.gofer-editorial-deck {
+  max-width: 23ch;
+  margin-block: 25px 22px;
+  font: clamp(24px, 3.4vw, 44px)/1.11 Georgia, 'Times New Roman', serif;
+  text-wrap: balance;
+}
+
+.gofer-editorial-byline {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gofer-editorial-portrait {
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 48% 48% 12px 12px;
+  background: radial-gradient(ellipse at 50% 36%, #fffaf0 8%, #f8e6bf 67%, #edca8d);
+}
+
+.gofer-editorial-portrait img {
+  width: min(100%, 365px);
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.gofer-editorial-copy {
+  width: min(65ch, calc(100% - 36px));
+  margin: clamp(42px, 6vw, 84px) auto;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.65;
+}
+
+.gofer-editorial-copy p + p {
+  margin-top: 1.14em;
+}
+
+.gofer-editorial-emphasis {
+  font: clamp(26px, 4vw, 38px)/1.16 Georgia, 'Times New Roman', serif;
+  text-wrap: balance;
+}
+
+.gofer-editorial-interlude {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(26px, 5vw, 72px);
+  max-width: 1000px;
+  margin-bottom: clamp(42px, 7vw, 86px);
+  padding: clamp(20px, 4vw, 52px);
+  border-radius: 14px;
+  background: #f0e8d7;
+}
+
+.gofer-editorial-interlude .gofer-editorial-copy {
+  width: auto;
+  margin: 0;
+}
+
+.gofer-editorial-donuts video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 428 / 422;
+  border-radius: 9px;
+  background: #fa997f;
+}
+
+.gofer-editorial-donuts figcaption {
+  margin-top: 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  text-align: center;
+}
+
+.gofer-editorial-challenge {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.gofer-editorial-challenge-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(28px, 6vw, 80px);
+  padding-block: clamp(40px, 7vw, 88px);
+}
+
+.gofer-editorial-challenge h2 {
+  max-width: 14ch;
+  color: var(--gold);
+  font-size: clamp(38px, 5.5vw, 66px);
+  letter-spacing: -.036em;
+}
+
+.gofer-editorial-challenge ul {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(17px, 2vw, 20px);
+  list-style: none;
+}
+
+.gofer-editorial-challenge li {
+  padding-block: 14px;
+  border-top: 1px solid #ffffff3b;
+}
+
+.gofer-editorial-challenge li:last-child {
+  border-bottom: 1px solid #ffffff3b;
+}
+
+.gofer-editorial-close a {
+  margin-top: 24px;
+}
+
+.gofer-editorial-footer {
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 680px) {
+  .gofer-editorial-hero,
+  .gofer-editorial-interlude,
+  .gofer-editorial-challenge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gofer-editorial-portrait {
+    width: min(100%, 310px);
+    justify-self: center;
+  }
+
+  .gofer-editorial-donuts {
+    width: min(100%, 340px);
+    justify-self: center;
+  }
+}

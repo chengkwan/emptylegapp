@@ -1,0 +1,3 @@
+# YonderWest private draft
+User-agent: *
+Disallow: /
